@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "VPLGroups.isRegular_preimage_of_isVPLOver_of_not_isSymmetric"
+  ],
+  "definition_names": [
+    "VPA.Step",
+    "VPA.Run",
+    "VPA.accepts",
+    "Language.IsVPLOver",
+    "VPLGroups.letterVal",
+    "VPLGroups.letterInv",
+    "VPLGroups.proj",
+    "VPLGroups.preimage",
+    "VPLGroups.IsSymmetric"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "OeisA108866.conjecture.variants.prime_direction",
+    "OeisA108866.odd_num_of_even",
+    "OeisA108866.conjecture.variants.even_exclusion",
+    "OeisA108866.three_not_dvd_num",
+    "OeisA108866.conjecture.variants.multiple_three_exclusion"
+  ],
+  "definition_names": [
+    "OeisA108866.ratExpression"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

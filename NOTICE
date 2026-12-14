@@ -1,0 +1,28 @@
+formal-conjectures-proofs
+Copyright 2026 Markus Pattung
+
+This repository is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Theorem statements, problem definitions, and supporting mathematical structure under
+proofs/ are adapted from Lean 4, Mathlib, and google-deepmind/formal-conjectures
+(Copyright 2026 The Formal Conjectures Authors, Apache License, Version 2.0).
+
+Upstream baseline snapshot: google-deepmind/formal-conjectures @ 8d74a57aadafa82413b97f04af34c2b363427eef
+
+Included main-branch subprojects:
+- proofs/Arxiv/VisiblyPushdownGroups: https://github.com/google-deepmind/formal-conjectures/blob/8d74a57aadafa82413b97f04af34c2b363427eef/FormalConjectures/Arxiv/2604.22375/VisiblyPushdownGroups.lean, https://github.com/google-deepmind/formal-conjectures/blob/8d74a57aadafa82413b97f04af34c2b363427eef/FormalConjecturesForMathlib/Computability/VisiblyPushdown.lean
+- proofs/ErdosProblems/Erdos778: https://github.com/google-deepmind/formal-conjectures/blob/8d74a57aadafa82413b97f04af34c2b363427eef/FormalConjectures/ErdosProblems/778.lean, https://github.com/google-deepmind/formal-conjectures/blob/8d74a57aadafa82413b97f04af34c2b363427eef/FormalConjecturesForMathlib/Data/Set/Density.lean
+- proofs/ErdosProblems/Erdos781: https://github.com/google-deepmind/formal-conjectures/blob/8d74a57aadafa82413b97f04af34c2b363427eef/FormalConjectures/ErdosProblems/781.lean
+- proofs/OEIS/A002426: https://github.com/google-deepmind/formal-conjectures/blob/8d74a57aadafa82413b97f04af34c2b363427eef/FormalConjectures/OEIS/2426.lean
+- proofs/OEIS/A005258: https://github.com/google-deepmind/formal-conjectures/blob/8d74a57aadafa82413b97f04af34c2b363427eef/FormalConjectures/OEIS/5258.lean
+- proofs/OEIS/A105020: https://github.com/google-deepmind/formal-conjectures/blob/8d74a57aadafa82413b97f04af34c2b363427eef/FormalConjectures/OEIS/105020.lean
+- proofs/OEIS/A108866: https://github.com/google-deepmind/formal-conjectures/blob/8d74a57aadafa82413b97f04af34c2b363427eef/FormalConjectures/OEIS/108866.lean
+- proofs/OEIS/A259667: https://github.com/google-deepmind/formal-conjectures/blob/8d74a57aadafa82413b97f04af34c2b363427eef/FormalConjectures/OEIS/259667.lean
+- proofs/OEIS/A261680: https://github.com/google-deepmind/formal-conjectures/blob/8d74a57aadafa82413b97f04af34c2b363427eef/FormalConjectures/OEIS/261680.lean
+- proofs/Wikipedia/MeynielConjecture: https://github.com/google-deepmind/formal-conjectures/blob/8d74a57aadafa82413b97f04af34c2b363427eef/FormalConjectures/Wikipedia/MeynielConjecture.lean
+- proofs/Wikipedia/NiemenmaaConjecture: https://github.com/google-deepmind/formal-conjectures/blob/8d74a57aadafa82413b97f04af34c2b363427eef/FormalConjectures/Wikipedia/NiemenmaaConjecture.lean
+- proofs/Wikipedia/RotaBasisConjecture: https://github.com/google-deepmind/formal-conjectures/blob/8d74a57aadafa82413b97f04af34c2b363427eef/FormalConjectures/Wikipedia/RotaBasisConjecture.lean
+- proofs/WrittenOnTheWallII/GraphConjecture269: https://github.com/google-deepmind/formal-conjectures/blob/8d74a57aadafa82413b97f04af34c2b363427eef/FormalConjectures/WrittenOnTheWallII/GraphConjecture269.lean, https://github.com/google-deepmind/formal-conjectures/blob/8d74a57aadafa82413b97f04af34c2b363427eef/FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Domination.lean, https://github.com/google-deepmind/formal-conjectures/blob/8d74a57aadafa82413b97f04af34c2b363427eef/FormalConjecturesForMathlib/Combinatorics/SimpleGraph/VertexDistance.lean
+- proofs/WrittenOnTheWallII/GraphConjecture422c: https://github.com/google-deepmind/formal-conjectures/blob/8d74a57aadafa82413b97f04af34c2b363427eef/FormalConjectures/WrittenOnTheWallII/GraphConjecture422c.lean, https://github.com/google-deepmind/formal-conjectures/blob/8d74a57aadafa82413b97f04af34c2b363427eef/FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Domination.lean
+
+OEIS sequences referenced under proofs/OEIS/ follow OEIS attribution (CC-BY-SA-4.0).

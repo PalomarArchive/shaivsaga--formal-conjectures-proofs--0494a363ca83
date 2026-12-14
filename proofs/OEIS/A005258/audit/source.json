@@ -1,0 +1,13 @@
+{
+  "upstream_commit": "8d74a57aadafa82413b97f04af34c2b363427eef",
+  "upstream_files": [
+    "FormalConjectures/OEIS/5258.lean"
+  ],
+  "theorem_names": [
+    "OeisA5258.conjecture.variants.prime_power",
+    "OeisA5258.conjecture.variants.two_pow"
+  ],
+  "definition_names": [
+    "OeisA5258.aperyPoly"
+  ]
+}

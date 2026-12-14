@@ -1,0 +1,73 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: OEIS A005258. Irreducible Apéry polynomials at prime powers
+  author: Markus Pattung
+  authors:
+  - Markus Pattung
+  responsible_maintainers:
+  - Markus Pattung
+  license: Apache-2.0
+  description: For a prime p with 2^p incongruent to 2 modulo p², Sun’s polynomial with coefficients binom(n,k)²
+    binom(n+k,k) is irreducible over the rationals at every positive power n = p^r. This includes all
+    n = 2^r for r ≥ 1.
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11B65
+  - 11C08
+  - 12E05
+sources:
+- title: A005258. Apéry numbers
+  id: https://oeis.org/A005258
+  type: web discussion
+  location: Zhi-Wei Sun’s irreducibility conjecture in the comments, 21 March 2013.
+  relationship: adapts
+  author_endorsement: not-contacted
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/8d74a57aadafa82413b97f04af34c2b363427eef/FormalConjectures/OEIS/5258.lean
+  relationship: builds-on
+  note: The formalization preserves the rational polynomial aperyPoly and proves an infinite family of
+    instances. The general irreducibility conjecture remains open. Failure of the congruence hypothesis
+    gives no factorization.
+status:
+  scope: For a prime p with 2^p incongruent to 2 modulo p², Sun’s polynomial with coefficients binom(n,k)²
+    binom(n+k,k) is irreducible over the rationals at every positive power n = p^r. This includes all
+    n = 2^r for r ≥ 1.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: OeisA5258.conjecture.variants.prime_power
+    file: Solution.lean
+    comparator_config: comparator.json
+  - declaration: OeisA5258.conjecture.variants.two_pow
+    file: Solution.lean
+    comparator_config: comparator.json
+automation:
+  methods:
+  - method: agent
+    framework: Human-directed AI-assisted Lean formalization
+    tool_setup: Lean and Mathlib v4.35.0, leanexport, con-ron, nanoda, and Lake Comparator.
+    prompting_notes: Reverse the integral polynomial before reduction. Use Vandermonde’s identity modulo
+      p², lift Frobenius through a principal ideal and apply Eisenstein after translation. Transfer irreducibility
+      by reversing a hypothetical factorization and applying Gauss’s lemma.
+fidelity:
+  divergences: The formalization preserves the rational polynomial aperyPoly and proves an infinite family
+    of instances. The general irreducibility conjecture remains open. Failure of the congruence hypothesis
+    gives no factorization.
+review:
+  status: self-assessed
+  notes: Verified against Lean/Mathlib v4.35.0 with strict autoImplicit disabled, pp.all statement equality,
+    axiom allowlist [propext, Classical.choice, Quot.sound], and three independent kernels (Lean default,
+    con-ron, nanoda).
+alignment:
+  namespace: OeisA5258
+  definitions:
+  - OeisA5258.aperyPoly
+  statements:
+  - OeisA5258.conjecture.variants.prime_power
+  - OeisA5258.conjecture.variants.two_pow
+acknowledgements: Built on Lean 4, Mathlib, and Formal Conjectures. See NOTICE for attribution.

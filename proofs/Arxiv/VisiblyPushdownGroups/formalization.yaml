@@ -1,0 +1,100 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Visibly pushdown languages in groups over non-symmetric alphabet splits
+  author: Markus Pattung
+  authors:
+  - Markus Pattung
+  responsible_maintainers:
+  - Markus Pattung
+  license: Apache-2.0
+  description: 'Formalizes Theorem 2 of Ciobanu and Turaev (arXiv:2604.22375): for any group G with finite
+    generating set X, any non-symmetric split of X × Bool into call, internal, and return letters, and
+    any subset S ⊆ G, if the full preimage of S is visibly pushdown over that split then it is regular.
+    Uses canonical non-guillemet namespace VPLGroups (corresponding 1-to-1 to upstream Arxiv.«2604.22375»).'
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.GR
+  - cs.FL
+  msc2020:
+  - 20F10
+  - 68Q45
+sources:
+- title: Visibly Pushdown Languages in Groups
+  authors:
+  - Laura Ciobanu
+  - Daniel Turaev
+  id: https://arxiv.org/abs/2604.22375
+  location: arXiv:2604.22375 (2026), Theorem 2
+  type: preprint
+  relationship: formalizes
+  author_endorsement: not-contacted
+- title: Visibly pushdown languages
+  authors:
+  - Rajeev Alur
+  - P. Madhusudan
+  id: https://doi.org/10.1145/1007352.1007390
+  location: Proceedings of the 36th Annual ACM Symposium on Theory of Computing (STOC 2004), 202-211
+  type: inproceedings
+  relationship: background
+  author_endorsement: not-contacted
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/8d74a57aadafa82413b97f04af34c2b363427eef/FormalConjectures/Arxiv/2604.22375/VisiblyPushdownGroups.lean
+  relationship: builds-on
+  note: Proves Arxiv.«2604.22375».isRegular_preimage_of_isVPLOver_of_not_isSymmetric with the exact upstream
+    definitions and type.
+- id: https://github.com/google-deepmind/formal-conjectures/blob/8d74a57aadafa82413b97f04af34c2b363427eef/FormalConjecturesForMathlib/Computability/VisiblyPushdown.lean
+  relationship: builds-on
+  note: Copies VPLetter, VPA, VPA.Step, VPA.Run, VPA.accepts, VPA.run_nil, VPA.run_cons, VPA.run_append,
+    VPA.mem_accepts, and Language.IsVPLOver verbatim for standalone verification.
+- id: https://palomar-registry.org/entry/PALOMAR-2026-12-04-000095
+  relationship: independent
+  note: Formalizes Theorem 1 (S = {1}) under namespace VPLGroups; this repository formalizes Theorem 2
+    for arbitrary non-symmetric splits.
+status:
+  scope: 'Formalizes Theorem 2 of Ciobanu and Turaev (arXiv:2604.22375): regularity of visibly pushdown
+    preimages of group subsets over any non-symmetric visibly pushdown alphabet split.'
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: VPLGroups.isRegular_preimage_of_isVPLOver_of_not_isSymmetric
+    file: Solution.lean
+    comparator_config: comparator.json
+automation:
+  methods:
+  - method: agent
+    framework: Human-directed AI-assisted Lean formalization
+    tool_setup: Lean and Mathlib v4.35.0, leanexport, con-ron, nanoda, and Lake Comparator.
+    prompting_notes: Apply Myhill-Nerode (Language.IsRegular.of_finite_range_leftQuotient) using neutral
+      group words u with proj X u = 1. A non-symmetric split yields either a positive-stack neutral word
+      (no return letters, at least one call letter, from either a torsion call letter or a call letter
+      whose inverse is not a return) or a negative-stack neutral word (no call letters, at least one return
+      letter, from a return letter whose inverse is not a call). Inserting enough copies of u shields
+      or empties the stack built while reading a prefix w, factoring the left quotient map through a subset
+      of the finite state space.
+fidelity:
+  divergences: Uses canonical identifier namespace VPLGroups in place of Arxiv.«2604.22375» to avoid guillemets
+    in comparator declaration names; all types, definitions, and the Theorem 2 statement are otherwise
+    identical verbatim.
+review:
+  status: self-assessed
+  notes: Verified against Lean/Mathlib v4.35.0 with strict autoImplicit disabled, pp.all statement equality,
+    axiom allowlist [propext, Classical.choice, Quot.sound], and three independent kernels (Lean default,
+    con-ron, nanoda).
+alignment:
+  namespace: VPLGroups
+  definitions:
+  - VPA.Step
+  - VPA.Run
+  - VPA.accepts
+  - Language.IsVPLOver
+  - VPLGroups.letterVal
+  - VPLGroups.letterInv
+  - VPLGroups.proj
+  - VPLGroups.preimage
+  - VPLGroups.IsSymmetric
+  statements:
+  - VPLGroups.isRegular_preimage_of_isVPLOver_of_not_isSymmetric
+acknowledgements: Built on Lean 4, Mathlib, and Formal Conjectures. See NOTICE for attribution.

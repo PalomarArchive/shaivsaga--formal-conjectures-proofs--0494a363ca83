@@ -1,0 +1,76 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: OEIS A259667. Catalan residues at Mersenne indices
+  author: Markus Pattung
+  authors:
+  - Markus Pattung
+  responsible_maintainers:
+  - Markus Pattung
+  license: Apache-2.0
+  description: Among any 2·3^m consecutive exponents k, at most 2^(m+1) give a Catalan number at index
+    2^k−1 differing from 3 modulo 6. The formalization also gives the exact residue rule and the joint
+    equivalence of the two proposed exception lists with a ternary digit condition.
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.NT
+  - math.CO
+  msc2020:
+  - 11B65
+  - 11A63
+  - 05A19
+sources:
+- title: A259667. Catalan numbers mod 6
+  id: https://oeis.org/A259667
+  type: web discussion
+  location: Comments on the exceptional lists and the ternary reformulation by Jianing Song, 4 September
+    2018, corrected 15 April 2026.
+  relationship: adapts
+  author_endorsement: not-contacted
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/8d74a57aadafa82413b97f04af34c2b363427eef/FormalConjectures/OEIS/259667.lean
+  relationship: builds-on
+  note: The digit rule, equivalence and block bound are variants. Neither conjecture_1 nor conjecture_2
+    is settled. The copied function a has the original Catalan definition.
+status:
+  scope: Among any 2·3^m consecutive exponents k, at most 2^(m+1) give a Catalan number at index 2^k−1
+    differing from 3 modulo 6. The formalization also gives the exact residue rule and the joint equivalence
+    of the two proposed exception lists with a ternary digit condition.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: OeisA259667.mersenne_residue
+    file: Solution.lean
+    comparator_config: comparator.json
+  - declaration: OeisA259667.conjectures_iff_ternary
+    file: Solution.lean
+    comparator_config: comparator.json
+  - declaration: OeisA259667.exceptional_count
+    file: Solution.lean
+    comparator_config: comparator.json
+automation:
+  methods:
+  - method: agent
+    framework: Human-directed AI-assisted Lean formalization
+    tool_setup: Lean and Mathlib v4.35.0, leanexport, con-ron, nanoda, and Lake Comparator.
+    prompting_notes: Apply Lucas’s theorem in bases two and three. Count allowed ternary suffixes and
+      use the multiplicative order of 4 modulo powers of three to prove injectivity within a block.
+fidelity:
+  divergences: The digit rule, equivalence and block bound are variants. Neither conjecture_1 nor conjecture_2
+    is settled. The copied function a has the original Catalan definition.
+review:
+  status: self-assessed
+  notes: Verified against Lean/Mathlib v4.35.0 with strict autoImplicit disabled, pp.all statement equality,
+    axiom allowlist [propext, Classical.choice, Quot.sound], and three independent kernels (Lean default,
+    con-ron, nanoda).
+alignment:
+  namespace: OeisA259667
+  definitions:
+  - OeisA259667.a
+  statements:
+  - OeisA259667.mersenne_residue
+  - OeisA259667.conjectures_iff_ternary
+  - OeisA259667.exceptional_count
+acknowledgements: Built on Lean 4, Mathlib, and Formal Conjectures. See NOTICE for attribution.

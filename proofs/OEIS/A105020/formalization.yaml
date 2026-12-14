@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+project:
+  name: "OEIS A105020. Prime half-sums and the Goldbach equivalence"
+  author: "Markus Pattung"
+  authors: ["Markus Pattung"]
+  responsible_maintainers: ["Markus Pattung"]
+  license: "Apache-2.0"
+  description: >-
+    The full upstream statement is equivalent to binary Goldbach. When n + 1 is prime, the entry immediately before the second endpoint is a semiprime. The equivalence leaves both conjectures open.
+repository:
+  role: "substantive-development"
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11P32", "11B83"]
+sources:
+  - title: "A105020. Array read by upward antidiagonals"
+    id: "https://oeis.org/A105020"
+    type: "web discussion"
+    location: "Michael Hiebl, 15 July 2007, conjecture on semiprime entries"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/8d74a57aadafa82413b97f04af34c2b363427eef/FormalConjectures/OEIS/105020.lean"
+    relationship: "builds-on"
+    note: "These are new variants. The upstream conjecture is left open."
+status:
+  scope: >-
+    The full upstream statement is equivalent to binary Goldbach. When n + 1 is prime, the entry immediately before the second endpoint is a semiprime. The equivalence leaves both conjectures open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+    - declaration: "OeisA105020.conjecture.variants.prime_half"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+    - declaration: "OeisA105020.conjecture.variants.iff_goldbach"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: "agent"
+      framework: "Human-directed AI-assisted Lean formalization"
+      tool_setup: "Lean and Mathlib v4.35.0 with Lake Comparator, con-ron and nanoda."
+      prompting_notes: >-
+        Two equations record the index and value of a cell using the row number and its distance from the row end. The prescribed spacing forces the two odd entries to be consecutive row starts. Between those starts the value at column p − 1 is p(2(n + 1) − p). Both factors are at least two, so the product is semiprime exactly when both factors are prime. Every unordered Goldbach pair supplies such a column, including the equal pair at the last column.
+fidelity:
+  divergences: "These are new variants. The upstream conjecture is left open."
+review:
+  status: "self-assessed"
+  notes: "The verification script compares fully explicit types and definition bodies and checks the axiom allowlist."
+alignment:
+  namespace: "OeisA105020"
+  definitions: ["OeisA105020.triangularNumber", "OeisA105020.antidiagonalIndex", "OeisA105020.a"]
+  statements: ["OeisA105020.conjecture.variants.prime_half", "OeisA105020.conjecture.variants.iff_goldbach"]
+acknowledgements: "Built on Lean, Mathlib and Formal Conjectures. See NOTICE for attribution."

@@ -1,0 +1,13 @@
+{
+  "upstream": "https://github.com/google-deepmind/formal-conjectures/blob/8d74a57aadafa82413b97f04af34c2b363427eef/FormalConjectures/ErdosProblems/781.lean",
+  "definitions": [
+    "Erdos781.IsDescendingWave",
+    "Erdos781.f"
+  ],
+  "file_sha256": "80e1342566670299b1e9f13d08de08c6df3cbebe82350a46e40b1bafa0a2a23c",
+  "original_theorem": "theorem erdos_781.variants.brown_erdos_freedman (k : ℕ) (hk : 1 ≤ k) :\n    k ^ 2 - k + 1 ≤ f k ∧ (f k : ℚ) ≤ (k ^ 3 - 4 * k + 9) / 3",
+  "target_relation": "exact",
+  "targets": [
+    "theorem erdos_781.variants.brown_erdos_freedman (k : ℕ) (hk : 1 ≤ k) :\n    k ^ 2 - k + 1 ≤ f k ∧ (f k : ℚ) ≤ (k ^ 3 - 4 * k + 9) / 3"
+  ]
+}

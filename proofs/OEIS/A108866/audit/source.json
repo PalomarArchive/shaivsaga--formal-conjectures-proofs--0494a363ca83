@@ -1,0 +1,16 @@
+{
+  "upstream_commit": "8d74a57aadafa82413b97f04af34c2b363427eef",
+  "upstream_files": [
+    "FormalConjectures/OEIS/108866.lean"
+  ],
+  "theorem_names": [
+    "OeisA108866.conjecture.variants.prime_direction",
+    "OeisA108866.odd_num_of_even",
+    "OeisA108866.conjecture.variants.even_exclusion",
+    "OeisA108866.three_not_dvd_num",
+    "OeisA108866.conjecture.variants.multiple_three_exclusion"
+  ],
+  "definition_names": [
+    "OeisA108866.ratExpression"
+  ]
+}

@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: OEIS A108866. Prime inputs and two exclusions for Ordowski’s numerator test
+  author: Markus Pattung
+  authors:
+  - Markus Pattung
+  responsible_maintainers:
+  - Markus Pattung
+  license: Apache-2.0
+  description: For every prime p > 3, the reduced numerator of the sum of 2^k/k from k = 1 to p, corrected
+    by subtracting 2/p, is divisible by p². For every input n > 3 divisible by two or three, the numerator
+    is coprime to that divisor. This leaves only composite inputs coprime to six for the converse.
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11A07
+  - 11B65
+  - 11Y11
+sources:
+- title: A108866. Numerator of the sum of powers of two divided by their indices
+  id: https://oeis.org/A108866
+  type: web discussion
+  location: Thomas Ordowski’s conjecture and accompanying heuristic formula, 2 March 2020.
+  relationship: adapts
+  author_endorsement: not-contacted
+- title: "A332786. Numerator of sum_{k=1..n} 2^(k-1)/k - 1/n"
+  id: https://oeis.org/A332786
+  type: web discussion
+  location: Thomas Ordowski, 24 February 2020 (prime divisibility assertion)
+  relationship: formalizes
+  author_endorsement: not-contacted
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/8d74a57aadafa82413b97f04af34c2b363427eef/FormalConjectures/OEIS/108866.lean
+  relationship: builds-on
+  note: The formalization keeps the upstream definition ratExpression. It proves the prime implication
+    and excludes multiples of two or three above three. The proposed biconditional remains open for composites
+    coprime to six.
+status:
+  scope: For every prime p > 3, the reduced numerator of the sum of 2^k/k from k = 1 to p, corrected by
+    subtracting 2/p, is divisible by p². For every input n > 3 divisible by two or three, the numerator
+    is coprime to that divisor. This leaves only composite inputs coprime to six for the converse.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: OeisA108866.conjecture.variants.prime_direction
+    file: Solution.lean
+    comparator_config: comparator.json
+  - declaration: OeisA108866.odd_num_of_even
+    file: Solution.lean
+    comparator_config: comparator.json
+  - declaration: OeisA108866.conjecture.variants.even_exclusion
+    file: Solution.lean
+    comparator_config: comparator.json
+  - declaration: OeisA108866.three_not_dvd_num
+    file: Solution.lean
+    comparator_config: comparator.json
+  - declaration: OeisA108866.conjecture.variants.multiple_three_exclusion
+    file: Solution.lean
+    comparator_config: comparator.json
+automation:
+  methods:
+  - method: agent
+    framework: Human-directed AI-assisted Lean formalization
+    tool_setup: Lean and Mathlib v4.35.0, leanexport, con-ron, nanoda, and Lake Comparator.
+    prompting_notes: Convert the rational sum to a binomial sum, reflect the index and use the second
+      power sum over a prime field. For composite exclusions, use odd denominators and a separate descent
+      by blocks of three.
+fidelity:
+  divergences: The formalization keeps the upstream definition ratExpression. It proves the prime implication
+    and excludes multiples of two or three above three. The proposed biconditional remains open for composites
+    coprime to six.
+review:
+  status: self-assessed
+  notes: Verified against Lean/Mathlib v4.35.0 with strict autoImplicit disabled, pp.all statement equality,
+    axiom allowlist [propext, Classical.choice, Quot.sound], and three independent kernels (Lean default,
+    con-ron, nanoda).
+alignment:
+  namespace: OeisA108866
+  definitions:
+  - OeisA108866.ratExpression
+  statements:
+  - OeisA108866.conjecture.variants.prime_direction
+  - OeisA108866.odd_num_of_even
+  - OeisA108866.conjecture.variants.even_exclusion
+  - OeisA108866.three_not_dvd_num
+  - OeisA108866.conjecture.variants.multiple_three_exclusion
+acknowledgements: Built on Lean 4, Mathlib, and Formal Conjectures. See NOTICE for attribution.

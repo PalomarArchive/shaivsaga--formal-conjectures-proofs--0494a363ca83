@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "NiemenmaaConjecture.csorgo_abelian_inner_mapping_class_three"
+  ],
+  "definition_names": [
+    "NiemenmaaConjecture.loopMltGroup",
+    "NiemenmaaConjecture.loopInnGroup",
+    "NiemenmaaConjecture.loopCenter",
+    "NiemenmaaConjecture.IsCentrallyNilpotentLoopLe"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

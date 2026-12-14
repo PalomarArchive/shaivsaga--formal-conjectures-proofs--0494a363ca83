@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Formalization of Zhu and Wang's counterexample to WOWII Conjecture 269
+  author: Markus Pattung
+  authors:
+  - Markus Pattung
+  responsible_maintainers:
+  - Markus Pattung
+  license: Apache-2.0
+  description: Compact self-contained Lean 4 / Mathlib formalization of Qirui Zhu and Jiayuan Wang's 170-vertex
+    connected C_4-free algebraic counterexample (doi:10.5281/zenodo.24724578) refuting Written on the
+    Wall II Conjecture 269.
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C69
+  - 05C12
+sources:
+- title: Disproof of Written on the Wall II Conjecture 269
+  authors:
+  - Qirui Zhu
+  - Jiayuan Wang
+  id: https://doi.org/10.5281/zenodo.24724578
+  location: Zenodo preprint (2026), doi:10.5281/zenodo.24724578
+  type: preprint
+  relationship: formalizes
+  author_endorsement: not-contacted
+- title: Written on the Wall II, Conjectures of Graffiti.pc
+  authors:
+  - Ermelinda DeLaVina
+  id: https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html
+  location: Conjecture 269
+  type: website
+  relationship: background
+  author_endorsement: not-contacted
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/8d74a57aadafa82413b97f04af34c2b363427eef/FormalConjectures/WrittenOnTheWallII/GraphConjecture269.lean
+  relationship: builds-on
+  note: Proves WrittenOnTheWallII.GraphConjecture269.conjecture269 with the exact upstream theorem signature.
+- id: https://github.com/google-deepmind/formal-conjectures/blob/8d74a57aadafa82413b97f04af34c2b363427eef/FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Domination.lean
+  relationship: builds-on
+  note: Copies SimpleGraph.IsTotalDominating, SimpleGraph.IsTotalNDominatingSet, and SimpleGraph.totalDominationNumber
+    verbatim for standalone verification.
+- id: https://github.com/google-deepmind/formal-conjectures/blob/8d74a57aadafa82413b97f04af34c2b363427eef/FormalConjecturesForMathlib/Combinatorics/SimpleGraph/VertexDistance.lean
+  relationship: builds-on
+  note: Copies SimpleGraph.distAvgSet verbatim for standalone verification.
+status:
+  scope: Formalizes the refutation of WOWII Conjecture 269 via an explicit 170-vertex algebraic C_4-free
+    counterexample, closed-form graph metric verification, and exact symbolic summation over the 166-vertex
+    center.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: WrittenOnTheWallII.GraphConjecture269.conjecture269
+    file: Solution.lean
+    comparator_config: comparator.json
+automation:
+  methods:
+  - method: agent
+    framework: Human-directed AI-assisted Lean formalization
+    tool_setup: Lean and Mathlib v4.35.0, leanexport, con-ron, nanoda, and Lake Comparator.
+    prompting_notes: 'Model Zhu and Wang''s 170-vertex C_4-free graph algebraically with six mirror-symmetric
+      vertex constructors (a, b, l, p : Fin 21, x : Fin 21, u : Fin 40, each paired with a Bool side).
+      Prove C_4-freeness via unique common neighbors, bound totalDominationNumber <= 4 with the four hubs
+      {a false, a true, b false, b true}, verify exact extended distances via a closed-form 1-Lipschitz
+      function and explicit short-walk bounds, determine radius 4 and the 166-vertex center, and sum pairwise
+      distances symbolically over the four disjoint center blocks to obtain 82174 / 27390 = 41087 / 13695
+      > 3.'
+fidelity:
+  divergences: Standalone bundle copying the four upstream definitions verbatim; the target theorem has
+    the exact upstream signature.
+review:
+  status: self-assessed
+  notes: Verified against Lean/Mathlib v4.35.0 with strict autoImplicit disabled, pp.all statement equality,
+    axiom allowlist [propext, Classical.choice, Quot.sound], and three independent kernels (Lean default,
+    con-ron, nanoda).
+alignment:
+  namespace: WrittenOnTheWallII.GraphConjecture269
+  definitions:
+  - SimpleGraph.IsTotalDominating
+  - SimpleGraph.totalDominationNumber
+  - SimpleGraph.distAvgSet
+  statements:
+  - WrittenOnTheWallII.GraphConjecture269.conjecture269
+acknowledgements: Built on Lean 4, Mathlib, and Formal Conjectures. See NOTICE for attribution.

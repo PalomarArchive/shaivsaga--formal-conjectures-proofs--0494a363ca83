@@ -1,0 +1,14 @@
+{
+  "upstream_commit": "8d74a57aadafa82413b97f04af34c2b363427eef",
+  "upstream_files": [
+    "FormalConjectures/OEIS/259667.lean"
+  ],
+  "theorem_names": [
+    "OeisA259667.mersenne_residue",
+    "OeisA259667.conjectures_iff_ternary",
+    "OeisA259667.exceptional_count"
+  ],
+  "definition_names": [
+    "OeisA259667.a"
+  ]
+}

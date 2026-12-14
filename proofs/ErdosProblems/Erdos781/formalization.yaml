@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+project:
+  name: "Erdős 781. Two-colour descending waves"
+  author: "Markus Pattung"
+  authors: ["Markus Pattung"]
+  responsible_maintainers: ["Markus Pattung"]
+  license: "Apache-2.0"
+  description: >-
+    For each positive k, the least forcing length f(k) satisfies k² − k + 1 ≤ f(k) ≤ (k³ − 4k + 9)/3. The result includes k = 1 and k = 2.
+repository:
+  role: "substantive-development"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05D10"]
+sources:
+  - title: "Quasi-progressions and descending waves"
+    authors: ["T. C. Brown", "P. Erdős", "A. R. Freedman"]
+    id: "https://www.erdosproblems.com/781"
+    location: "Journal of Combinatorial Theory, Series A (1990), 81–95"
+    type: "article"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/8d74a57aadafa82413b97f04af34c2b363427eef/FormalConjectures/ErdosProblems/781.lean"
+    relationship: "builds-on"
+    note: "The target has the exact upstream type."
+status:
+  scope: >-
+    For each positive k, the least forcing length f(k) satisfies k² − k + 1 ≤ f(k) ≤ (k³ − 4k + 9)/3. The result includes k = 1 and k = 2.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+    - declaration: "Erdos781.erdos_781.variants.brown_erdos_freedman"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: "agent"
+      framework: "Human-directed AI-assisted Lean formalization"
+      tool_setup: "Lean and Mathlib v4.35.0 with Lake Comparator, con-ron and nanoda."
+      prompting_notes: >-
+        To extend a wave, translate it to the right and inspect a consecutive interval before its first point. A matching colour lets us prepend a point. Otherwise that interval is a wave of the other colour. The resulting length bound is (k³ + 5k)/6. For the lower bound, alternate pairs of monochromatic blocks of decreasing sizes. Two hits in an early block force every later gap to be too short to cross the intervening block. Removing the first pair of blocks then gives an induction.
+fidelity:
+  divergences: "The target has the exact upstream type."
+review:
+  status: "self-assessed"
+  notes: "The verification script compares fully explicit types and definition bodies and checks the axiom allowlist."
+alignment:
+  namespace: "Erdos781"
+  definitions: ["Erdos781.IsDescendingWave", "Erdos781.f"]
+  statements: ["Erdos781.erdos_781.variants.brown_erdos_freedman"]
+acknowledgements: "Built on Lean, Mathlib and Formal Conjectures. See NOTICE for attribution."

@@ -1,0 +1,12 @@
+{
+  "upstream": "https://github.com/google-deepmind/formal-conjectures/blob/8d74a57aadafa82413b97f04af34c2b363427eef/FormalConjectures/OEIS/2426.lean",
+  "definitions": [
+    "OeisA2426.a"
+  ],
+  "file_sha256": "afb1ea04e6ef35c68cd2574df42fdbc5941511df7111cfed138844d5ef47174e",
+  "original_theorem": "theorem conjecture (n : ℕ) (hn : 3 < n) :\n    n.Prime ↔ a n ≡ 1 [MOD n ^ 2]",
+  "target_relation": "new variants, original remains open",
+  "targets": [
+    "theorem conjecture.variants.prime_dilation (p m : ℕ)\n    (hp : p.Prime) (h : 3 < p) :\n    a (m * p) ≡ a m [MOD p ^ 2]"
+  ]
+}

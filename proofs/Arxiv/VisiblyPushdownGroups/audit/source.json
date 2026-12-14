@@ -1,0 +1,21 @@
+{
+  "upstream_commit": "8d74a57aadafa82413b97f04af34c2b363427eef",
+  "upstream_files": [
+    "FormalConjectures/Arxiv/2604.22375/VisiblyPushdownGroups.lean",
+    "FormalConjecturesForMathlib/Computability/VisiblyPushdown.lean"
+  ],
+  "theorem_names": [
+    "VPLGroups.isRegular_preimage_of_isVPLOver_of_not_isSymmetric"
+  ],
+  "definition_names": [
+    "VPA.Step",
+    "VPA.Run",
+    "VPA.accepts",
+    "Language.IsVPLOver",
+    "VPLGroups.letterVal",
+    "VPLGroups.letterInv",
+    "VPLGroups.proj",
+    "VPLGroups.preimage",
+    "VPLGroups.IsSymmetric"
+  ]
+}

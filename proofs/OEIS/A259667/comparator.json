@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "OeisA259667.mersenne_residue",
+    "OeisA259667.conjectures_iff_ternary",
+    "OeisA259667.exceptional_count"
+  ],
+  "definition_names": [
+    "OeisA259667.a"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

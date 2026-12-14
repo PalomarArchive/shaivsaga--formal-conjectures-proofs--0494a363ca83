@@ -1,0 +1,15 @@
+{
+  "upstream_commit": "8d74a57aadafa82413b97f04af34c2b363427eef",
+  "upstream_files": [
+    "FormalConjectures/Wikipedia/NiemenmaaConjecture.lean"
+  ],
+  "theorem_names": [
+    "NiemenmaaConjecture.csorgo_abelian_inner_mapping_class_three"
+  ],
+  "definition_names": [
+    "NiemenmaaConjecture.loopMltGroup",
+    "NiemenmaaConjecture.loopInnGroup",
+    "NiemenmaaConjecture.loopCenter",
+    "NiemenmaaConjecture.IsCentrallyNilpotentLoopLe"
+  ]
+}

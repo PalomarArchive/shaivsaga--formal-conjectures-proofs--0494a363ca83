@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Csörgő's class-3 finite loop with abelian inner mapping group
+  author: Markus Pattung
+  authors:
+  - Markus Pattung
+  responsible_maintainers:
+  - Markus Pattung
+  license: Apache-2.0
+  description: There exists a finite loop Q whose inner mapping group Inn(Q) is abelian and whose central
+    nilpotency class is exactly 3 (class at most 3 and not at most 2), constructed explicitly as a 128-element
+    loop on (ZMod 2)^3 × (ZMod 2)^3 × ZMod 2.
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.GR
+  msc2020:
+  - 20N05
+sources:
+- title: Abelian inner mappings and nilpotency class greater than two
+  authors:
+  - Piroska Csörgő
+  id: https://doi.org/10.1016/j.ejc.2005.12.002
+  location: European Journal of Combinatorics 28 (2007), no. 3, 858-867
+  type: article
+  relationship: formalizes
+  author_endorsement: not-contacted
+- title: Finite loops with nilpotent inner mapping groups are centrally nilpotent
+  authors:
+  - Markku Niemenmaa
+  id: https://doi.org/10.1017/S0004972708001093
+  location: Bulletin of the Australian Mathematical Society 79 (2009), no. 1, 109-114
+  type: article
+  relationship: background
+  author_endorsement: not-contacted
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/8d74a57aadafa82413b97f04af34c2b363427eef/FormalConjectures/Wikipedia/NiemenmaaConjecture.lean
+  relationship: builds-on
+  note: Proves NiemenmaaConjecture.csorgo_abelian_inner_mapping_class_three with the exact upstream loop
+    definitions (IsLoop, loopMltGroup, loopInnGroup, loopCenter, IsCentrallyNilpotentLoopLe) and theorem
+    type.
+- id: https://palomar-registry.org/entry/PALOMAR-2026-12-08-000063
+  relationship: independent
+  note: Formalizes Bruck loops with abelian inner mapping group (class <= 2); this repository formalizes
+    Csörgő's finite loop of exact central nilpotency class 3.
+status:
+  scope: 'Formalizes Csörgő''s class-3 loop theorem: existence of a finite loop with abelian inner mapping
+    group and exact central nilpotency class 3.'
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: NiemenmaaConjecture.csorgo_abelian_inner_mapping_class_three
+    file: Solution.lean
+    comparator_config: comparator.json
+automation:
+  methods:
+  - method: agent
+    framework: Human-directed AI-assisted Lean formalization
+    tool_setup: Lean and Mathlib v4.35.0, leanexport, con-ron, nanoda, and Lake Comparator.
+    prompting_notes: Construct an explicit 128-element loop CsorgoQ on V3 × V3 × ZMod 2 with V3 = (ZMod
+      2)^3 and multiplication (u, v, z) * (U, V, Z) = (u + U, v + V + B u U, z + Z + dot u V), where B(a,
+      u) = (a2 u3, a3 u1, a1 u2). Bound loopMltGroup inside an explicit subgroup K of affine-quadratic
+      permutations whose stabilizer of 1 commutes by a symmetric ring identity. Prove class <= 3 via a
+      three-step central projection chain onto PUnit.{1}, and refute class <= 2 using four explicit basis
+      elements showing a * b = c * (b * a) forces c into the center while (c * d).z != (d * c).z.
+fidelity:
+  divergences: Standalone bundle copying the upstream loop definitions verbatim; the target theorem has
+    the exact upstream signature.
+review:
+  status: self-assessed
+  notes: Verified against Lean/Mathlib v4.35.0 with strict autoImplicit disabled, pp.all statement equality,
+    axiom allowlist [propext, Classical.choice, Quot.sound], and three independent kernels (Lean default,
+    con-ron, nanoda).
+alignment:
+  namespace: NiemenmaaConjecture
+  definitions:
+  - NiemenmaaConjecture.loopMltGroup
+  - NiemenmaaConjecture.loopInnGroup
+  - NiemenmaaConjecture.loopCenter
+  - NiemenmaaConjecture.IsCentrallyNilpotentLoopLe
+  statements:
+  - NiemenmaaConjecture.csorgo_abelian_inner_mapping_class_three
+acknowledgements: Built on Lean 4, Mathlib, and Formal Conjectures. See NOTICE for attribution.

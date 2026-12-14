@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "OeisA5258.conjecture.variants.prime_power",
+    "OeisA5258.conjecture.variants.two_pow"
+  ],
+  "definition_names": [
+    "OeisA5258.aperyPoly"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

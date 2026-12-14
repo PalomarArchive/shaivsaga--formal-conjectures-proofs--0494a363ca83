@@ -1,0 +1,15 @@
+{
+  "upstream": "https://github.com/google-deepmind/formal-conjectures/blob/8d74a57aadafa82413b97f04af34c2b363427eef/FormalConjectures/OEIS/105020.lean",
+  "definitions": [
+    "OeisA105020.triangularNumber",
+    "OeisA105020.antidiagonalIndex",
+    "OeisA105020.a"
+  ],
+  "file_sha256": "54f59bb76a8c5d23a13e97bde083384c958ead4fa4e8e34a7b1102824ca9086b",
+  "original_theorem": "theorem conjecture :\n  ∀ (n i j : ℕ), 1 ≤ n →\n    a i = 2 * n + 1 →\n    a j = 2 * n + 3 →\n    j = i + n + 1 →\n    ∃ (k : ℕ),\n      i < k ∧\n      k < j ∧\n      (a k).IsSemiprime",
+  "target_relation": "new variants, original remains open",
+  "targets": [
+    "theorem conjecture.variants.prime_half (n i j : ℕ) (hn : 1 ≤ n)\n    (hi : a i = 2 * n + 1) (hj : a j = 2 * n + 3)\n    (he : j = i + n + 1) (hp : (n + 1).Prime) :\n    i < j - 1 ∧ j - 1 < j ∧ (a (j - 1)).IsSemiprime",
+    "theorem conjecture.variants.iff_goldbach :\n    (∀ (n i j : ℕ), 1 ≤ n →\n      a i = 2 * n + 1 →\n      a j = 2 * n + 3 →\n      j = i + n + 1 →\n      ∃ (k : ℕ),\n        i < k ∧\n        k < j ∧\n        (a k).IsSemiprime) ↔\n    (∀ m : ℕ, 2 ≤ m → ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p + q = 2 * m)"
+  ]
+}

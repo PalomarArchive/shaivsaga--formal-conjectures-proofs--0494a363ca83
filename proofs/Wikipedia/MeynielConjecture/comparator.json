@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "MeynielConjecture.meyniel_conjecture.variants.girth_five_lower_bound",
+    "MeynielConjecture.meyniel_conjecture.variants.affine_exact",
+    "MeynielConjecture.meyniel_conjecture.variants.all_orders"
+  ],
+  "definition_names": [
+    "MeynielConjecture.Step",
+    "MeynielConjecture.CopsCatchWithin",
+    "MeynielConjecture.CopsWin",
+    "MeynielConjecture.copNumber",
+    "MeynielConjecture.affineOn",
+    "MeynielConjecture.affineGraph"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

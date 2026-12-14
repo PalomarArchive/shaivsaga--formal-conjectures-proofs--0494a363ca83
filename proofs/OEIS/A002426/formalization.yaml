@@ -1,0 +1,77 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: OEIS A002426. Prime-square dilation of central trinomial coefficients
+  author: Markus Pattung
+  authors:
+  - Markus Pattung
+  responsible_maintainers:
+  - Markus Pattung
+  license: Apache-2.0
+  description: For all natural m and every prime p greater than three, a(mp) is congruent
+    to a(m) modulo p². Taking m = 1 proves the prime direction of the proposed primality
+    test. The converse remains open.
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11B65
+  - 11A07
+sources:
+- title: A002426. Central trinomial coefficients
+  id: https://oeis.org/A002426
+  type: web discussion
+  location: Zhi-Wei Sun, 30 November 2016, prime case
+  relationship: adapts
+  author_endorsement: not-contacted
+- title: Supercongruences for central trinomial coefficients
+  authors:
+  - Hao Pan
+  - Zhi-Wei Sun
+  id: https://arxiv.org/abs/2012.05121
+  location: Frontiers in Combinatorics and Number Theory 2 (2026), 55-62
+  type: article
+  relationship: independently-proves
+  author_endorsement: not-contacted
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/8d74a57aadafa82413b97f04af34c2b363427eef/FormalConjectures/OEIS/2426.lean
+  relationship: builds-on
+  note: This dilation result is a new variant. The upstream biconditional is left
+    open.
+status:
+  scope: For all natural m and every prime p greater than three, a(mp) is congruent
+    to a(m) modulo p². Taking m = 1 proves the prime direction of the proposed primality
+    test. The converse remains open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: OeisA2426.conjecture.variants.prime_dilation
+    file: Solution.lean
+    comparator_config: comparator.json
+automation:
+  methods:
+  - method: agent
+    framework: Human-directed AI-assisted Lean formalization
+    tool_setup: Lean and Mathlib v4.35.0 with Lake Comparator, con-ron and nanoda.
+    prompting_notes: Write D(F) for the contraction of Fᵖ by p over ℤ/(p²). The defect
+      D(F) − F obeys the product rule because the two errors in a product are both
+      divisible by p. Contraction fixes the p-th powers of X − 1 and X³ − 1 in this
+      sense. Cancelling the monic factor X − 1 gives the same identity for 1 + X +
+      X². Apply it to the m-th power and identify the central coefficient by a binomial
+      expansion.
+fidelity:
+  divergences: This dilation result is a new variant. The upstream biconditional is
+    left open.
+review:
+  status: self-assessed
+  notes: The verification script compares fully explicit types and definition bodies
+    and checks the axiom allowlist.
+alignment:
+  namespace: OeisA2426
+  definitions:
+  - OeisA2426.a
+  statements:
+  - OeisA2426.conjecture.variants.prime_dilation
+acknowledgements: Built on Lean, Mathlib and Formal Conjectures. See NOTICE for attribution.
