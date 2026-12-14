@@ -1,0 +1,17 @@
+{
+  "upstream_commit": "3a717b71b67443671ba09d555b9dbf2a22bcc1ea",
+  "upstream_files": [
+    "FormalConjectures/Arxiv/2504.17644/Margulis.lean",
+    "FormalConjecturesForMathlib/LinearAlgebra/Matrix/GeneralLinearGroup/Diagonal.lean",
+    "FormalConjecturesForMathlib/LinearAlgebra/Matrix/SpecialLinearGroup/Diagonal.lean"
+  ],
+  "theorem_names": [
+    "Margulis.huang_shi_theorem_1_2"
+  ],
+  "definition_names": [
+    "Matrix.GeneralLinearGroup.diagonalHom",
+    "Matrix.GeneralLinearGroup.diagonalSubgroup",
+    "Matrix.SpecialLinearGroup.diagonalSubgroup",
+    "Margulis.polyToLaurent"
+  ]
+}

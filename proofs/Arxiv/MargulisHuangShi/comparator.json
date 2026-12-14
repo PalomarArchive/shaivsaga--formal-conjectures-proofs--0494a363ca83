@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Margulis.huang_shi_theorem_1_2"
+  ],
+  "definition_names": [
+    "Matrix.GeneralLinearGroup.diagonalHom",
+    "Matrix.GeneralLinearGroup.diagonalSubgroup",
+    "Matrix.SpecialLinearGroup.diagonalSubgroup",
+    "Margulis.polyToLaurent"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "upstream_commit": "3a717b71b67443671ba09d555b9dbf2a22bcc1ea",
+  "upstream_files": [
+    "FormalConjectures/WrittenOnTheWallII/GraphConjecture184.lean",
+    "FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Square.lean",
+    "FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Eccentricity.lean",
+    "FormalConjecturesForMathlib/Combinatorics/SimpleGraph/SpanningTree.lean",
+    "FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Bipartite.lean"
+  ],
+  "theorem_names": [
+    "WrittenOnTheWallII.GraphConjecture184.conjecture184"
+  ],
+  "definition_names": [
+    "SimpleGraph.graphSquare",
+    "SimpleGraph.maxEccentricityVertices",
+    "SimpleGraph.Ls",
+    "SimpleGraph.largestInducedBipartiteSubgraphSize",
+    "SimpleGraph.b"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Kourovka.Problem16_22.kourovka_16_22.variants.suslin"
+  ],
+  "definition_names": [
+    "Kourovka.Problem16_22.E"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

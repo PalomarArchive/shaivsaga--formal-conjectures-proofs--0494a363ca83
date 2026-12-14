@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Green56.green_56.variants.s_two_char_two"
+  ],
+  "definition_names": [
+    "𝔽",
+    "multiplicativeDerivative",
+    "Green56.iterDeriv",
+    "Green56.gowersNormPow",
+    "Green56.phaseCorrelation"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

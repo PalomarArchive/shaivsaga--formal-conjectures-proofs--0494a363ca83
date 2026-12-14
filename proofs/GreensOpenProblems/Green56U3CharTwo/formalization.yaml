@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Polynomial U^3 inverse theorem over F_2^n (Green's Open Problem 56, GGMT 2025 Corollary 1.6)
+  author: Markus Pattung
+  authors:
+  - Markus Pattung
+  responsible_maintainers:
+  - Markus Pattung
+  license: Apache-2.0
+  description: Self-contained Lean 4 / Mathlib formalization of the polynomial U^3 inverse theorem over F_2^n
+    (Green's Open Problem 56, s = 2, char 2; Corollary 1.6 of Gowers-Green-Manners-Tao 2025 on Marton's conjecture
+    / PFR), obtaining explicit absolute constants c = 1/sqrt(2) and C = 512.
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.CO
+  - math.NT
+  - math.CA
+  msc2020:
+  - 11B30
+  - 42A05
+sources:
+- title: On a conjecture of Marton
+  authors:
+  - W. T. Gowers
+  - Ben Green
+  - Freddie Manners
+  - Terence Tao
+  id: https://doi.org/10.4007/annals.2025.201.2.4
+  location: Annals of Mathematics 201 (2025), 515-549, Corollary 1.6
+  type: paper
+  relationship: formalizes
+  author_endorsement: not-contacted
+- title: 100 Open Problems
+  authors:
+  - Ben Green
+  id: https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf
+  location: Problem 56
+  type: other
+  relationship: background
+  author_endorsement: not-contacted
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/3a717b71b67443671ba09d555b9dbf2a22bcc1ea/FormalConjectures/GreensOpenProblems/56.lean
+  relationship: builds-on
+  note: Proves Green56.green_56.variants.s_two_char_two verbatim with exact upstream definitions.
+status:
+  scope: Proves the polynomial U^3 inverse theorem over F_2^n via self-contained entropic PFR, linear graph
+    correlation, and symmetry argument yielding quadratic phase correlation with explicit constants.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Green56.green_56.variants.s_two_char_two
+    file: Solution.lean
+    comparator_config: comparator.json
+automation:
+  methods:
+  - method: agent
+    framework: Human-directed AI-assisted Lean formalization
+    tool_setup: Lean and Mathlib v4.35.0, leanexport, con-ron, nanoda, and Lake Comparator.
+    prompting_notes: Formalize finite Shannon entropy, Ruzsa distance, and the entropic Marton/PFR theorem
+      over F_2^n; pass from large U^3 norm to an approximate homomorphism graph covered by few cosets of a
+      linear subspace; extract a symmetric bilinear form and quadratic phase polynomial correlating with f.
+fidelity:
+  divergences: Standalone bundle copying 𝔽, multiplicativeDerivative, Green56.iterDeriv, gowersNormPow, and
+    phaseCorrelation verbatim; target theorem matches upstream exactly.
+review:
+  status: self-assessed
+  notes: Verified against Lean/Mathlib v4.35.0 with strict autoImplicit disabled, pp.all statement equality,
+    axiom allowlist [propext, Classical.choice, Quot.sound], and three independent kernels (Lean default, con-ron,
+    nanoda).
+alignment:
+  namespace: Green56
+  definitions:
+  - 𝔽
+  - multiplicativeDerivative
+  - Green56.iterDeriv
+  - Green56.gowersNormPow
+  - Green56.phaseCorrelation
+  statements:
+  - Green56.green_56.variants.s_two_char_two
+acknowledgements: Built on Lean 4, Mathlib, and Formal Conjectures. See NOTICE for attribution.

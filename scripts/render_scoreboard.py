@@ -147,7 +147,7 @@ def render_markdown(status: dict) -> str:
         "",
         "## Wave 3 Verified Queue (`staging/wave3-v4.33.1`)",
         "",
-        "These 46 collision-free bundles (65 declarations) compiled locally with zero warnings under Lean `v4.33.1` (`-DautoImplicit=false -DrelaxedAutoImplicit=false`) and standard axioms only. They live on branch `staging/wave3-v4.33.1` — strictly separated from `main` so `main` stays 100% Palomar `v4.35.0` `module`-clean — until ported to `v4.35.0` and triple-kernel verified.",
+        f"These {len(wave3_bundles)} collision-free bundles ({wave3_decl_count} declarations) compiled locally with zero warnings under Lean `v4.33.1` (`-DautoImplicit=false -DrelaxedAutoImplicit=false`) and standard axioms only. They live on branch `staging/wave3-v4.33.1` — strictly separated from `main` so `main` stays 100% Palomar `v4.35.0` `module`-clean — until ported to `v4.35.0` and triple-kernel verified.",
         "",
         "<details>",
         f"<summary>Expand all {len(wave3_bundles)} Wave 3 bundles ({wave3_decl_count} declarations)</summary>",

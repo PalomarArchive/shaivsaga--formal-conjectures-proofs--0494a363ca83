@@ -1,0 +1,24 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Green14.green_14_lower_bound_hunter",
+    "Green14.green_14_lower_bound_green",
+    "Green14.green_14_lower_bound_brown_landman_robertson",
+    "Green14.green_14_lower_bound_li_shu",
+    "Green14.green_14_quadratic",
+    "Green14.green_14_polynomial_k_eq_3",
+    "Green14.green_14_polynomial"
+  ],
+  "definition_names": [
+    "Set.IsAPOfLengthWith",
+    "Set.IsAPOfLength",
+    "Green14.mixedMonoAPGuaranteeSet",
+    "Green14.W"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

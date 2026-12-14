@@ -1,0 +1,14 @@
+{
+  "upstream_commit": "3a717b71b67443671ba09d555b9dbf2a22bcc1ea",
+  "upstream_files": [
+    "FormalConjectures/Wikipedia/TightClosure.lean"
+  ],
+  "theorem_names": [
+    "TightClosure.brenner_monsky_tight_closure_localization"
+  ],
+  "definition_names": [
+    "TightClosure.frobeniusBracketPower",
+    "TightClosure.nonMinimalPrimeMultipliers",
+    "TightClosure.InTightClosure"
+  ]
+}

@@ -132,7 +132,11 @@ def check_lean_sources() -> int:
 def check_subprojects() -> int:
     proofs_dir = ROOT / "proofs"
     subprojects = sorted({p.parent for p in proofs_dir.rglob("lakefile.toml")})
-    assert len(subprojects) == 14, f"Expected 14 subprojects on main, found {len(subprojects)}"
+    status = json.loads((ROOT / "STATUS.json").read_text(encoding="utf-8"))
+    expected_main = status["summary"]["by_stage_bundles"]["AZURE_TRIPLE_VERIFIED_MAIN"]
+    assert len(subprojects) == expected_main and len(subprojects) >= 21, (
+        f"Expected {expected_main} subprojects on main, found {len(subprojects)}"
+    )
     for proj in subprojects:
         rel = proj.relative_to(ROOT).as_posix()
         tc = (proj / "lean-toolchain").read_text(encoding="utf-8").strip()

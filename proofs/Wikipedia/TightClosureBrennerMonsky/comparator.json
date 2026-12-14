@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "TightClosure.brenner_monsky_tight_closure_localization"
+  ],
+  "definition_names": [
+    "TightClosure.frobeniusBracketPower",
+    "TightClosure.nonMinimalPrimeMultipliers",
+    "TightClosure.InTightClosure"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

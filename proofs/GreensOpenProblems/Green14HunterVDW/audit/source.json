@@ -1,0 +1,22 @@
+{
+  "upstream_commit": "3a717b71b67443671ba09d555b9dbf2a22bcc1ea",
+  "upstream_files": [
+    "FormalConjectures/GreensOpenProblems/14.lean",
+    "FormalConjecturesForMathlib/Combinatorics/Additive/AP/General/Defs.lean"
+  ],
+  "theorem_names": [
+    "Green14.green_14_lower_bound_hunter",
+    "Green14.green_14_lower_bound_green",
+    "Green14.green_14_lower_bound_brown_landman_robertson",
+    "Green14.green_14_lower_bound_li_shu",
+    "Green14.green_14_quadratic",
+    "Green14.green_14_polynomial_k_eq_3",
+    "Green14.green_14_polynomial"
+  ],
+  "definition_names": [
+    "Set.IsAPOfLengthWith",
+    "Set.IsAPOfLength",
+    "Green14.mixedMonoAPGuaranteeSet",
+    "Green14.W"
+  ]
+}

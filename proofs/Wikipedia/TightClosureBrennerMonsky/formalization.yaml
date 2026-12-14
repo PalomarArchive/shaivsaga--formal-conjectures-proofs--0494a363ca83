@@ -1,0 +1,70 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Brenner-Monsky counterexample to localization of tight closure (Annals of Mathematics 2010)
+  author: Markus Pattung
+  authors:
+  - Markus Pattung
+  responsible_maintainers:
+  - Markus Pattung
+  license: Apache-2.0
+  description: 'Self-contained Lean 4 / Mathlib formalization of the Brenner-Monsky theorem (Annals of Mathematics
+    171 (2010), 2171-2188): tight closure does not commute with localization even for Noetherian integral domains
+    of prime characteristic p = 2.'
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.AC
+  msc2020:
+  - 13A35
+  - 13B30
+sources:
+- title: Tight closure does not commute with localization
+  authors:
+  - Holger Brenner
+  - Paul Monsky
+  id: https://doi.org/10.4007/annals.2010.171.2171
+  location: Annals of Mathematics 171 (2010), 2171-2188
+  type: paper
+  relationship: formalizes
+  author_endorsement: not-contacted
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/3a717b71b67443671ba09d555b9dbf2a22bcc1ea/FormalConjectures/Wikipedia/TightClosure.lean
+  relationship: builds-on
+  note: Proves TightClosure.brenner_monsky_tight_closure_localization verbatim with exact upstream definitions.
+status:
+  scope: Constructs the Brenner-Monsky characteristic-2 quartic hypersurface domain, ideal I, and multiplicative
+    set S where tight closure fails to commute with localization.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: TightClosure.brenner_monsky_tight_closure_localization
+    file: Solution.lean
+    comparator_config: comparator.json
+automation:
+  methods:
+  - method: agent
+    framework: Human-directed AI-assisted Lean formalization
+    tool_setup: Lean and Mathlib v4.35.0, leanexport, con-ron, nanoda, and Lake Comparator.
+    prompting_notes: Formalize the characteristic-2 Brenner-Monsky quartic domain F_2[x,y,z,t]/(f), verify
+      irreducibility/Noetherianity, show the test element lies in the localized tight closure while no single
+      denominator witnesses global tight closure via characteristic-2 linear-algebraic obstruction rows at
+      Frobenius powers.
+fidelity:
+  divergences: Standalone bundle copying TightClosure.frobeniusBracketPower, nonMinimalPrimeMultipliers, and
+    InTightClosure verbatim; target theorem matches upstream exactly.
+review:
+  status: self-assessed
+  notes: Verified against Lean/Mathlib v4.35.0 with strict autoImplicit disabled, pp.all statement equality,
+    axiom allowlist [propext, Classical.choice, Quot.sound], and three independent kernels (Lean default, con-ron,
+    nanoda).
+alignment:
+  namespace: TightClosure
+  definitions:
+  - TightClosure.frobeniusBracketPower
+  - TightClosure.nonMinimalPrimeMultipliers
+  - TightClosure.InTightClosure
+  statements:
+  - TightClosure.brenner_monsky_tight_closure_localization
+acknowledgements: Built on Lean 4, Mathlib, and Formal Conjectures. See NOTICE for attribution.

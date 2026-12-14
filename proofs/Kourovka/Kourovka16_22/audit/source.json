@@ -1,0 +1,12 @@
+{
+  "upstream_commit": "3a717b71b67443671ba09d555b9dbf2a22bcc1ea",
+  "upstream_files": [
+    "FormalConjectures/Kourovka/16_22.lean"
+  ],
+  "theorem_names": [
+    "Kourovka.Problem16_22.kourovka_16_22.variants.suslin"
+  ],
+  "definition_names": [
+    "Kourovka.Problem16_22.E"
+  ]
+}

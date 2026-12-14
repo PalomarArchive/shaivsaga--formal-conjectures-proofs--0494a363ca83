@@ -1,0 +1,123 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Superpolynomial and exp(c (log r)^2) lower bounds for off-diagonal van der Waerden numbers W(3, r)
+  author: Markus Pattung
+  authors:
+  - Markus Pattung
+  responsible_maintainers:
+  - Markus Pattung
+  license: Apache-2.0
+  description: Self-contained Lean 4 / Mathlib formalization proving seven asymptotic lower-bound and non-polynomiality
+    theorems for the off-diagonal 2-colour van der Waerden numbers W(k, r) in Green's Open Problem 14, including
+    Hunter's exp(c (log r)^(2 - o(1))) lower bound, Green's 4/3 - o(1) bound, Brown-Landman-Robertson, Li-Shu,
+    and superpolynomiality for k >= 3. The proof establishes a finite rotation and Behrend-set covering bound
+    with exponent 2 and explicit constant c = 10^-6, from which all seven upstream theorems follow.
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.CO
+  - math.NT
+  msc2020:
+  - 05D10
+  - 11B25
+sources:
+- title: Improved lower bounds for van der Waerden numbers
+  authors:
+  - Zach Hunter
+  id: https://doi.org/10.1007/s00493-022-4909-6
+  location: Combinatorica 42, Suppl. 2 (2022), 1231-1252
+  type: paper
+  relationship: adapts
+  author_endorsement: not-contacted
+- title: New lower bounds for van der Waerden numbers
+  authors:
+  - Ben Green
+  id: https://arxiv.org/abs/2102.01543
+  location: Forum of Mathematics, Pi 10 (2022), e18
+  type: paper
+  relationship: background
+  author_endorsement: not-contacted
+- title: Bounds on some van der Waerden numbers
+  authors:
+  - Tom Brown
+  - Bruce M. Landman
+  - Aaron Robertson
+  id: https://doi.org/10.1016/j.jcta.2008.01.008
+  location: J. Combin. Theory Ser. A 115 (2008), 1304-1309
+  type: paper
+  relationship: background
+  author_endorsement: not-contacted
+- title: A lower bound for van der Waerden numbers
+  authors:
+  - Yusheng Li
+  - Jinlong Shu
+  id: https://doi.org/10.1016/j.disc.2010.02.017
+  location: Discrete Math. 310 (2010), 1743-1747
+  type: paper
+  relationship: background
+  author_endorsement: not-contacted
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/3a717b71b67443671ba09d555b9dbf2a22bcc1ea/FormalConjectures/GreensOpenProblems/14.lean
+  relationship: builds-on
+  note: Proves all seven asymptotic Green14 theorems verbatim with exact upstream definitions.
+status:
+  scope: Proves all seven asymptotic lower-bound and superpolynomiality statements for W(3, r) and W(k, r)
+    in FormalConjectures/GreensOpenProblems/14.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Green14.green_14_lower_bound_hunter
+    file: Solution.lean
+    comparator_config: comparator.json
+  - declaration: Green14.green_14_lower_bound_green
+    file: Solution.lean
+    comparator_config: comparator.json
+  - declaration: Green14.green_14_lower_bound_brown_landman_robertson
+    file: Solution.lean
+    comparator_config: comparator.json
+  - declaration: Green14.green_14_lower_bound_li_shu
+    file: Solution.lean
+    comparator_config: comparator.json
+  - declaration: Green14.green_14_quadratic
+    file: Solution.lean
+    comparator_config: comparator.json
+  - declaration: Green14.green_14_polynomial_k_eq_3
+    file: Solution.lean
+    comparator_config: comparator.json
+  - declaration: Green14.green_14_polynomial
+    file: Solution.lean
+    comparator_config: comparator.json
+automation:
+  methods:
+  - method: agent
+    framework: Human-directed AI-assisted Lean formalization
+    tool_setup: Lean and Mathlib v4.35.0, leanexport, con-ron, nanoda, and Lake Comparator.
+    prompting_notes: Construct a 3-AP-free set meeting every long arithmetic progression in [1, N] via a finite
+      prime-modulus grid rotation and greedy assignment of Behrend-set translates, bounding simultaneous bad
+      differences by character orthogonality and deducing all seven asymptotic bounds.
+fidelity:
+  divergences: Standalone bundle copying Set.IsAPOfLengthWith, Set.IsAPOfLength, Green14.mixedMonoAPGuaranteeSet,
+    and Green14.W verbatim; all seven target theorems have exact upstream signatures.
+review:
+  status: self-assessed
+  notes: Verified against Lean/Mathlib v4.35.0 with strict autoImplicit disabled, pp.all statement equality,
+    axiom allowlist [propext, Classical.choice, Quot.sound], and three independent kernels (Lean default, con-ron,
+    nanoda).
+alignment:
+  namespace: Green14
+  definitions:
+  - Set.IsAPOfLengthWith
+  - Set.IsAPOfLength
+  - Green14.mixedMonoAPGuaranteeSet
+  - Green14.W
+  statements:
+  - Green14.green_14_lower_bound_hunter
+  - Green14.green_14_lower_bound_green
+  - Green14.green_14_lower_bound_brown_landman_robertson
+  - Green14.green_14_lower_bound_li_shu
+  - Green14.green_14_quadratic
+  - Green14.green_14_polynomial_k_eq_3
+  - Green14.green_14_polynomial
+acknowledgements: Built on Lean 4, Mathlib, and Formal Conjectures. See NOTICE for attribution.

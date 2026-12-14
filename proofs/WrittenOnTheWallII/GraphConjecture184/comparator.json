@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WrittenOnTheWallII.GraphConjecture184.conjecture184"
+  ],
+  "definition_names": [
+    "SimpleGraph.graphSquare",
+    "SimpleGraph.maxEccentricityVertices",
+    "SimpleGraph.Ls",
+    "SimpleGraph.largestInducedBipartiteSubgraphSize",
+    "SimpleGraph.b"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

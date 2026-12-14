@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Macaulay's Theorem and the Clements-Lindstrom Theorem (Eisenbud-Green-Harris Variants)
+  author: Markus Pattung
+  authors:
+  - Markus Pattung
+  responsible_maintainers:
+  - Markus Pattung
+  license: Apache-2.0
+  description: Standalone Lean 4 / Mathlib formalization of both Macaulay's theorem (1927) and the Clements-Lindstrom
+    theorem (1969) for homogeneous ideals in k[x_1, ..., x_n] containing pure powers (x_1^{d_1}, ..., x_c^{d_c})
+    with monotone degrees d_1 <= ... <= d_c.
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.AC
+  - math.CO
+  msc2020:
+  - 13D40
+  - 05D05
+sources:
+- title: A generalization of a combinatorial theorem of Macaulay
+  authors:
+  - G. F. Clements
+  - B. Lindstrom
+  id: https://doi.org/10.1016/S0021-9800(69)80016-5
+  location: J. Combin. Theory 7 (1969), 230-238
+  type: paper
+  relationship: formalizes
+  author_endorsement: not-contacted
+- title: Some properties of enumeration in the theory of modular systems
+  authors:
+  - F. S. Macaulay
+  id: https://doi.org/10.1112/plms/s2-26.1.531
+  location: Proc. London Math. Soc. s2-26 (1927), 531-555
+  type: paper
+  relationship: formalizes
+  author_endorsement: not-contacted
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/3a717b71b67443671ba09d555b9dbf2a22bcc1ea/FormalConjectures/Paper/EisenbudGreenHarris.lean
+  relationship: builds-on
+  note: Proves both EisenbudGreenHarris.eisenbud_green_harris.variants.macaulay and clements_lindstrom verbatim.
+status:
+  scope: Complete standalone formalization of the Clements-Lindstrom theorem and its c = 0 specialization (Macaulay's
+    theorem) over an arbitrary field k and number of variables n.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: EisenbudGreenHarris.eisenbud_green_harris.variants.macaulay
+    file: Solution.lean
+    comparator_config: comparator.json
+  - declaration: EisenbudGreenHarris.eisenbud_green_harris.variants.clements_lindstrom
+    file: Solution.lean
+    comparator_config: comparator.json
+automation:
+  methods:
+  - method: agent
+    framework: Human-directed AI-assisted Lean formalization
+    tool_setup: Lean and Mathlib v4.35.0, leanexport, con-ron, nanoda, and Lake Comparator.
+    prompting_notes: Reduce to lex-initial monomial ideals preserving the Hilbert function, truncate the unbounded
+      coordinates to a finite monotone box per degree, apply coordinate compression and Clements-Lindstrom
+      induction on the finite box, lift the resulting top-lex slices to a global lex ideal via upper closure,
+      and deduce Macaulay's theorem at c = 0.
+fidelity:
+  divergences: Standalone bundle copying MvPolynomial.hilbertFunction, IsMonomialIdeal, IsLexIdeal, and purePowersIdeal
+    verbatim; both target theorems have exact upstream signatures.
+review:
+  status: self-assessed
+  notes: Verified against Lean/Mathlib v4.35.0 with strict autoImplicit disabled, pp.all statement equality,
+    axiom allowlist [propext, Classical.choice, Quot.sound], and three independent kernels (Lean default, con-ron,
+    nanoda).
+alignment:
+  namespace: EisenbudGreenHarris
+  definitions:
+  - MvPolynomial.hilbertFunction
+  - MvPolynomial.IsMonomialIdeal
+  - MvPolynomial.IsLexIdeal
+  - MvPolynomial.purePowersIdeal
+  statements:
+  - EisenbudGreenHarris.eisenbud_green_harris.variants.macaulay
+  - EisenbudGreenHarris.eisenbud_green_harris.variants.clements_lindstrom
+acknowledgements: Built on Lean 4, Mathlib, and Formal Conjectures. See NOTICE for attribution.

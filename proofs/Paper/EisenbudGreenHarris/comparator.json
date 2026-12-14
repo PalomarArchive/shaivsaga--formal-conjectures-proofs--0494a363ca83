@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "EisenbudGreenHarris.eisenbud_green_harris.variants.macaulay",
+    "EisenbudGreenHarris.eisenbud_green_harris.variants.clements_lindstrom"
+  ],
+  "definition_names": [
+    "MvPolynomial.hilbertFunction",
+    "MvPolynomial.IsMonomialIdeal",
+    "MvPolynomial.IsLexIdeal",
+    "MvPolynomial.purePowersIdeal"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

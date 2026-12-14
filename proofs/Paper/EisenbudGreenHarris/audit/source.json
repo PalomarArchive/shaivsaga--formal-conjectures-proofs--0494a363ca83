@@ -1,0 +1,17 @@
+{
+  "upstream_commit": "3a717b71b67443671ba09d555b9dbf2a22bcc1ea",
+  "upstream_files": [
+    "FormalConjectures/Paper/EisenbudGreenHarris.lean",
+    "FormalConjecturesForMathlib/RingTheory/MvPolynomial/LexPlusPowers.lean"
+  ],
+  "theorem_names": [
+    "EisenbudGreenHarris.eisenbud_green_harris.variants.macaulay",
+    "EisenbudGreenHarris.eisenbud_green_harris.variants.clements_lindstrom"
+  ],
+  "definition_names": [
+    "MvPolynomial.hilbertFunction",
+    "MvPolynomial.IsMonomialIdeal",
+    "MvPolynomial.IsLexIdeal",
+    "MvPolynomial.purePowersIdeal"
+  ]
+}
