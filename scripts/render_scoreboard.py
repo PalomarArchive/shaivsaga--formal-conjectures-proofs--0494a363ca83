@@ -26,8 +26,6 @@ def format_stage_label(stage: str) -> str:
         "DEEPMIND_MERGED": "Merged",
         "PALOMAR_REGISTERED": "Palomar Registered",
         "AZURE_TRIPLE_VERIFIED": "Triple-Kernel Verified",
-        "LOCAL_V4_33_1_VERIFIED": "Local v4.33.1 Verified",
-        "QUARANTINED": "Quarantined",
     }.get(stage, stage)
 
 
@@ -38,8 +36,18 @@ def format_pr_status(status: str | None) -> str:
         "PENDING_REGISTRATION (coordinate with #8773, #10262)": "Pending registration (#8773, #10262)",
         "MERGED (2026-12-12)": "Merged 2026-12-12",
         "OPEN (approved, awaiting merge)": "Open — approved, awaiting merge",
+        "OPEN_DRAFT": "Draft",
+        "UNSUBMITTED": "—",
     }
     return mapping.get(status, status)
+
+
+def format_pr_cell(head: dict) -> str:
+    pr_status = format_pr_status(head["deepmind_pr_status"])
+    if head["deepmind_pr"]:
+        pr_num = head["deepmind_pr"].rstrip("/").split("/")[-1]
+        return f"[PR #{pr_num}]({head['deepmind_pr']}) ({pr_status})"
+    return pr_status
 
 
 def render_markdown(status: dict) -> str:
@@ -57,15 +65,9 @@ def render_markdown(status: dict) -> str:
     main_bundles = [
         items for items in bundles.values() if items[0]["location_type"] == "main_subproject"
     ]
-    wave3_bundles = [
-        items for items in bundles.values() if items[0]["location_type"] == "staging_wave3_branch"
-    ]
-    quarantined_bundles = [
-        items for items in bundles.values() if items[0]["stage"] == "QUARANTINED"
-    ]
 
-    active_bundles = summary["total_bundles"] - summary["by_stage_bundles"]["QUARANTINED"]
-    active_declarations = summary["total_declarations"] - summary["by_stage_declarations"]["QUARANTINED"]
+    public_bundles = summary["total_bundles"]
+    public_declarations = summary["total_declarations"]
 
     lines: list[str] = [
         "# Formal Conjectures Proofs (`shaivsaga/formal-conjectures-proofs`)",
@@ -82,8 +84,7 @@ def render_markdown(status: dict) -> str:
         f"| **Palomar Registered (Locked External)** | {summary['by_stage_bundles']['PALOMAR_REGISTERED']} | {summary['by_stage_declarations']['PALOMAR_REGISTERED']} | External repo | Lean `v4.35.0` triple-kernel + Palomar registered |",
         f"| **Triple-Kernel Verified (Locked External)** | {summary['by_stage_bundles']['AZURE_TRIPLE_VERIFIED_EXTERNAL']} | {summary['by_stage_declarations']['AZURE_TRIPLE_VERIFIED_EXTERNAL']} | External repo | Lean `v4.35.0` triple-kernel (`con-ron`, `nanoda`, Lean default) |",
         f"| **Triple-Kernel Verified (`main` Monorepo)** | {summary['by_stage_bundles']['AZURE_TRIPLE_VERIFIED_MAIN']} | {summary['by_stage_declarations']['AZURE_TRIPLE_VERIFIED_MAIN']} | `main` (`proofs/`) | Lean `v4.35.0` `module` + triple-kernel Comparator + `0` warnings |",
-        f"| **Local `v4.33.1` Verified (Wave 3 Queue)** | {summary['by_stage_bundles']['LOCAL_V4_33_1_VERIFIED']} | {summary['by_stage_declarations']['LOCAL_V4_33_1_VERIFIED']} | `staging/wave3-v4.33.1` | Lean `v4.33.1` `-DautoImplicit=false`, `0` warnings, awaiting `v4.35.0` migration |",
-        f"| **Active Verified Total** | **{active_bundles}** | **{active_declarations}** | — | Single root `Apache-2.0` license; zero `sorry`/`native_decide` |",
+        f"| **Public Verified Total** | **{public_bundles}** | **{public_declarations}** | — | Single root `Apache-2.0` license; zero `sorry`/`native_decide` |",
         "",
         "---",
         "",
@@ -106,12 +107,7 @@ def render_markdown(status: dict) -> str:
             if head["palomar_url"] and str(pal_id).startswith("PALOMAR-")
             else pal_id
         )
-        pr_status = format_pr_status(head["deepmind_pr_status"])
-        pr_cell = (
-            f"[PR #{head['deepmind_pr'].rstrip('/').split('/')[-1]}]({head['deepmind_pr']}) ({pr_status})"
-            if head["deepmind_pr"]
-            else pr_status
-        )
+        pr_cell = format_pr_cell(head)
         stage_label = format_stage_label(head["stage"])
         lines.append(
             f"| [`shaivsaga/{repo_name}`]({repo_url}) | `{head['domain']}` | {decl_str} | {stage_label} | {pal_cell} | {pr_cell} |"
@@ -125,8 +121,8 @@ def render_markdown(status: dict) -> str:
         "",
         "Every subproject under `proofs/` on `main` is `module`-compliant, carries its pinned `lake-manifest.json`, imports only `Mathlib` in `Challenge.lean` (`< 1,000` lines / `< 100 KiB`), passes `pp.all` statement equality, uses only standard axioms (`propext`, `Classical.choice`, `Quot.sound`), and cleared Lean's default kernel, `con-ron`, and `nanoda`.",
         "",
-        "| Subproject | Domain | Declarations | `Challenge` / Total Lines | Origin | Primary Source |",
-        "| --- | --- | --- | ---: | --- | --- |",
+        "| Subproject | Domain | Declarations | `Challenge` / Total Lines | Origin | Upstream PR | Primary Source |",
+        "| --- | --- | --- | ---: | --- | --- | --- |",
     ])
 
     for items in sorted(main_bundles, key=lambda xs: xs[0]["location"]):
@@ -135,65 +131,19 @@ def render_markdown(status: dict) -> str:
         decl_str = "<br>".join(f"`{x['declaration']}`" for x in items)
         l_str = f"{head['challenge_lines']}L / {head['line_count']}L"
         orig = format_origin_tag(head["honest_origin_tag"])
+        pr_cell = format_pr_cell(head)
         cite = head["honest_origin_citation"]
         lines.append(
-            f"| [`{loc}`]({loc}) | `{head['domain']}` | {decl_str} | {l_str} | {orig} | {cite} |"
+            f"| [`{loc}`]({loc}) | `{head['domain']}` | {decl_str} | {l_str} | {orig} | {pr_cell} | {cite} |"
         )
 
-    wave3_decl_count = sum(len(xs) for xs in wave3_bundles)
     lines.extend([
         "",
         "---",
         "",
-        "## Wave 3 Verified Queue (`staging/wave3-v4.33.1`)",
+        "## Private Staging Queue",
         "",
-        f"These {len(wave3_bundles)} collision-free bundles ({wave3_decl_count} declarations) compiled locally with zero warnings under Lean `v4.33.1` (`-DautoImplicit=false -DrelaxedAutoImplicit=false`) and standard axioms only. They live on branch `staging/wave3-v4.33.1` — strictly separated from `main` so `main` stays 100% Palomar `v4.35.0` `module`-clean — until ported to `v4.35.0` and triple-kernel verified.",
-        "",
-        "<details>",
-        f"<summary>Expand all {len(wave3_bundles)} Wave 3 bundles ({wave3_decl_count} declarations)</summary>",
-        "",
-        "| Domain | Bundle | Declarations | Proof Lines | Origin | Primary Source |",
-        "| --- | --- | --- | ---: | --- | --- |",
-    ])
-
-    for items in sorted(wave3_bundles, key=lambda xs: (xs[0]["domain"], xs[0]["bundle_id"])):
-        head = items[0]
-        decl_str = "<br>".join(f"`{x['declaration']}`" for x in items)
-        l_str = f"{head['solution_lines']}L"
-        orig = format_origin_tag(head["honest_origin_tag"])
-        cite = head["honest_origin_citation"]
-        bundle_url = (
-            f"https://github.com/shaivsaga/formal-conjectures-proofs/tree/"
-            f"staging/wave3-v4.33.1/staging/wave3/{head['domain']}/{head['bundle_id']}"
-        )
-        lines.append(
-            f"| `{head['domain']}` | [`{head['bundle_id']}`]({bundle_url}) | {decl_str} | {l_str} | {orig} | {cite} |"
-        )
-
-    lines.extend([
-        "",
-        "</details>",
-        "",
-        "---",
-        "",
-        "## Quarantined Bundles",
-        "",
-        "<details>",
-        f"<summary>Quarantined Bundles ({len(quarantined_bundles)} excluded for formal / prior-art collisions)</summary>",
-        "",
-        "| Bundle | Declaration | Upstream File | Quarantine Reason |",
-        "| --- | --- | --- | --- |",
-    ])
-
-    for items in sorted(quarantined_bundles, key=lambda xs: xs[0]["bundle_id"]):
-        head = items[0]
-        lines.append(
-            f"| `{head['bundle_id']}` | `{head['declaration']}` | `{head['upstream_file']}` | {head['quarantine_reason']} |"
-        )
-
-    lines.extend([
-        "",
-        "</details>",
+        "Additional locally verified `v4.33.1` bundles are staged privately and promoted here once ported to Lean `v4.35.0` `module` syntax and triple-kernel verified (`con-ron`, `nanoda`, Lean default).",
         "",
         "---",
         "",

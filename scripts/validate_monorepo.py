@@ -181,10 +181,22 @@ def check_subprojects() -> int:
 def check_status_and_readme() -> None:
     status = json.loads((ROOT / "STATUS.json").read_text(encoding="utf-8"))
     decls = status["declarations"]
+    summary = status["summary"]
+    allowed_loc_types = {"external_repo", "main_subproject"}
     for k, v in decls.items():
         assert k == v["declaration"], f"Key mismatch: {k} != {v['declaration']}"
+        assert v["location_type"] in allowed_loc_types, (
+            f"Disallowed non-public location_type {v['location_type']!r} for {k}"
+        )
         if v["location_type"] == "main_subproject":
             assert (ROOT / v["location"]).is_dir(), f"Missing main subproject: {v['location']}"
+    assert len(decls) == summary["total_declarations"], (
+        f"Declaration count mismatch: {len(decls)} != {summary['total_declarations']}"
+    )
+    bundle_ids = {v["bundle_id"] for v in decls.values()}
+    assert len(bundle_ids) == summary["total_bundles"], (
+        f"Bundle count mismatch: {len(bundle_ids)} != {summary['total_bundles']}"
+    )
     subprocess.run([sys.executable, str(ROOT / "scripts" / "render_scoreboard.py"), "--check"], check=True)
 
 
