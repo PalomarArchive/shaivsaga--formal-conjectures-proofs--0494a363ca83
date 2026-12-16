@@ -5,5 +5,4 @@ public import TierSBatch1.Kourovka16_22
 public import TierSBatch1.GraphConjecture184
 public import TierSBatch1.MargulisHuangShi
 public import TierSBatch1.EisenbudGreenHarris
-public import TierSBatch1.Green56U3CharTwo
 public import TierSBatch1.TightClosureBrennerMonsky

@@ -1,21 +1,21 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
 version: v0.4
 project:
-  name: Tier-S Batch 1 Formal Conjectures Solutions (7 Problems, 14 Declarations)
+  name: Tier-S Batch 1 Formal Conjectures Solutions (6 Problems, 13 Theorems)
   authors:
   - Markus Pattung
   responsible_maintainers:
   - Markus Pattung
   license: Apache-2.0
   description: >-
-    Unified Lean 4 / Mathlib v4.35.0 umbrella bundle formalizing 14 theorems across 7 problems from
+    Unified Lean 4 / Mathlib v4.35.0 umbrella bundle formalizing 13 theorems across 6 problems from
     Formal Conjectures: (1) seven asymptotic lower-bound and superpolynomiality theorems for off-diagonal
     van der Waerden numbers W(k, r) in Green's Open Problem 14; (2) Suslin's stability theorem for
     SL_n(Z[x, x^-1]) in Kourovka Problem 16.22; (3) a 15-vertex counterexample refuting Written on the
     Wall II Conjecture 184; (4) Huang-Shi Theorem 1.2 on bounded non-closed diagonal orbits in
-    SL_4(F((t^-1))) / SL_4(F[t]) in positive characteristic; (5) Macaulay's theorem and the
-    Clements-Lindstrom theorem for Eisenbud-Green-Harris variants; (6) the polynomial U^3 inverse theorem
-    over F_2^n (Green's Open Problem 56 / GGMT 2025 Corollary 1.6); and (7) the Brenner-Monsky
+    SL_4(F((t^-1))) / SL_4(F[t]) over finite fields of characteristic 3, 5, 7 or 11; (5) Macaulay's theorem and the
+    Clements-Lindstrom theorem for homogeneous ideals, the latter assuming containment of
+    pure powers with nondecreasing exponents; and (6) the Brenner-Monsky
     counterexample showing tight closure does not commute with localization.
 repository:
   role: substantive-development
@@ -27,16 +27,22 @@ classification:
   - math.KT
   - math.DS
   - math.AC
-  - math.CA
   msc2020:
   - 05D10
   - 19B14
   - 05C12
   - 37A17
   - 13D40
-  - 11B30
   - 13A35
 sources:
+- title: An improved lower bound for the van der Waerden number w(3,k)
+  authors:
+  - Haitao Cao
+  id: https://arxiv.org/abs/2609.31798v1
+  location: arXiv:2609.31798v1 (25 September 2026), introduction and Section 2
+  type: preprint
+  relationship: adapts
+  author_endorsement: not-contacted
 - title: Improved lower bounds for van der Waerden numbers
   authors:
   - Zach Hunter
@@ -105,18 +111,18 @@ sources:
   type: website
   relationship: background
   author_endorsement: not-contacted
-- title: Counterexamples to the Margulis conjecture in positive characteristic
+- title: Bounded diagonal orbits in homogeneous spaces over function fields
   authors:
-  - Shucheng Huang
+  - Qianlin Huang
   - Ronggang Shi
-  id: https://arxiv.org/abs/2504.17644
-  location: arXiv:2504.17644 (2025), Theorem 1.2
+  id: https://arxiv.org/abs/2504.17644v3
+  location: arXiv:2504.17644v3 (2025), Theorem 1.2
   type: preprint
   relationship: formalizes
   author_endorsement: not-contacted
-- title: Even-odd descent for bounded diagonal orbits in positive characteristic
+- title: On the P(t)-adic Littlewood conjecture in odd characteristics
   authors:
-  - King Fai Lai
+  - Li Lai
   - Johannes Sprang
   id: https://arxiv.org/abs/2606.00633
   location: arXiv:2606.00633 (2026), Proposition 2.3
@@ -140,25 +146,6 @@ sources:
   type: paper
   relationship: formalizes
   author_endorsement: not-contacted
-- title: On a conjecture of Marton
-  authors:
-  - W. T. Gowers
-  - Ben Green
-  - Freddie Manners
-  - Terence Tao
-  id: https://doi.org/10.4007/annals.2025.201.2.4
-  location: Annals of Mathematics 201 (2025), 515-549, Corollary 1.6
-  type: paper
-  relationship: formalizes
-  author_endorsement: not-contacted
-- title: 100 Open Problems
-  authors:
-  - Ben Green
-  id: https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf
-  location: Problem 56
-  type: other
-  relationship: background
-  author_endorsement: not-contacted
 - title: Tight closure does not commute with localization
   authors:
   - Holger Brenner
@@ -169,32 +156,49 @@ sources:
   relationship: formalizes
   author_endorsement: not-contacted
 related_formalizations:
+- id: https://github.com/shaivsaga/formal-conjectures-proofs/tree/0823b87fb609a4f9e55240d69c5fc28d2fc69fd0/proofs/GreensOpenProblems/Green14HunterVDW
+  relationship: builds-on
+  note: Standalone proof assembled into TierSBatch1/Green14HunterVDW.lean.
 - id: https://github.com/google-deepmind/formal-conjectures/blob/3a717b71b67443671ba09d555b9dbf2a22bcc1ea/FormalConjectures/GreensOpenProblems/14.lean
   relationship: builds-on
   note: Proves all seven asymptotic Green14 theorems verbatim with exact upstream definitions.
+- id: https://github.com/shaivsaga/formal-conjectures-proofs/tree/0823b87fb609a4f9e55240d69c5fc28d2fc69fd0/proofs/Kourovka/Kourovka16_22
+  relationship: builds-on
+  note: Standalone proof assembled into TierSBatch1/Kourovka16_22.lean.
 - id: https://github.com/google-deepmind/formal-conjectures/blob/3a717b71b67443671ba09d555b9dbf2a22bcc1ea/FormalConjectures/Kourovka/16_22.lean
   relationship: builds-on
   note: Proves Kourovka.Problem16_22.kourovka_16_22.variants.suslin with canonical non-guillemet namespace.
+- id: https://github.com/shaivsaga/formal-conjectures-proofs/tree/0823b87fb609a4f9e55240d69c5fc28d2fc69fd0/proofs/WrittenOnTheWallII/GraphConjecture184
+  relationship: builds-on
+  note: Standalone proof assembled into TierSBatch1/GraphConjecture184.lean.
 - id: https://github.com/google-deepmind/formal-conjectures/blob/3a717b71b67443671ba09d555b9dbf2a22bcc1ea/FormalConjectures/WrittenOnTheWallII/GraphConjecture184.lean
   relationship: builds-on
   note: Proves WrittenOnTheWallII.GraphConjecture184.conjecture184 verbatim with exact upstream definitions.
+- id: https://github.com/shaivsaga/formal-conjectures-proofs/tree/0823b87fb609a4f9e55240d69c5fc28d2fc69fd0/proofs/Arxiv/MargulisHuangShi
+  relationship: builds-on
+  note: Standalone proof assembled into TierSBatch1/MargulisHuangShi.lean.
 - id: https://github.com/google-deepmind/formal-conjectures/blob/3a717b71b67443671ba09d555b9dbf2a22bcc1ea/FormalConjectures/Arxiv/2504.17644/Margulis.lean
   relationship: builds-on
   note: Proves Margulis.huang_shi_theorem_1_2 verbatim with exact upstream definitions.
+- id: https://github.com/shaivsaga/formal-conjectures-proofs/tree/0823b87fb609a4f9e55240d69c5fc28d2fc69fd0/proofs/Paper/EisenbudGreenHarris
+  relationship: builds-on
+  note: Standalone proof assembled into TierSBatch1/EisenbudGreenHarris.lean.
 - id: https://github.com/google-deepmind/formal-conjectures/blob/3a717b71b67443671ba09d555b9dbf2a22bcc1ea/FormalConjectures/Paper/EisenbudGreenHarris.lean
   relationship: builds-on
   note: Proves both EisenbudGreenHarris.eisenbud_green_harris.variants.macaulay and clements_lindstrom verbatim.
-- id: https://github.com/google-deepmind/formal-conjectures/blob/3a717b71b67443671ba09d555b9dbf2a22bcc1ea/FormalConjectures/GreensOpenProblems/56.lean
+- id: https://github.com/shaivsaga/formal-conjectures-proofs/tree/0823b87fb609a4f9e55240d69c5fc28d2fc69fd0/proofs/Wikipedia/TightClosureBrennerMonsky
   relationship: builds-on
-  note: Proves Green56.green_56.variants.s_two_char_two verbatim with exact upstream definitions.
+  note: Standalone proof assembled into TierSBatch1/TightClosureBrennerMonsky.lean.
 - id: https://github.com/google-deepmind/formal-conjectures/blob/3a717b71b67443671ba09d555b9dbf2a22bcc1ea/FormalConjectures/Wikipedia/TightClosure.lean
   relationship: builds-on
   note: Proves TightClosure.brenner_monsky_tight_closure_localization verbatim with exact upstream definitions.
 status:
   scope: >-
-    Unified umbrella bundle proving 14 declarations across 7 Formal Conjectures problems
-    (Green14HunterVDW, Kourovka16_22, GraphConjecture184, MargulisHuangShi, EisenbudGreenHarris,
-    Green56U3CharTwo, TightClosureBrennerMonsky) on Lean 4 / Mathlib v4.35.0.
+    This bundle assembles six standalone proofs from this repository into 13 compared theorems.
+    Green14 adapts Cao’s fixed-width boxes to a finite grid. Its internal eventual lower bound
+    exp((log r)^2 / 1000000) for W(m,r), m ≥ 3, implies the seven selected asymptotic statements.
+    Conjecture 184 is fully disproved by a 15-vertex witness distinct from and smaller than
+    Calzavara’s 17-vertex example.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -238,9 +242,6 @@ status:
   - declaration: EisenbudGreenHarris.eisenbud_green_harris.variants.clements_lindstrom
     file: TierSBatch1/EisenbudGreenHarris.lean
     comparator_config: comparator.json
-  - declaration: Green56.green_56.variants.s_two_char_two
-    file: TierSBatch1/Green56U3CharTwo.lean
-    comparator_config: comparator.json
   - declaration: TightClosure.brenner_monsky_tight_closure_localization
     file: TierSBatch1/TightClosureBrennerMonsky.lean
     comparator_config: comparator.json
@@ -249,13 +250,8 @@ automation:
   - method: agent
     framework: Human-directed AI-assisted Lean formalization
     tool_setup: Lean and Mathlib v4.35.0, leanexport, con-ron, nanoda, and Lake Comparator.
-    prompting_notes: >-
-      Each of the 7 problem modules was formalized independently with zero sorries and standard
-      axioms only, then assembled into this unified umbrella package for single-entry verification.
+    prompting_notes: AI agents searched for proofs, drafted proof strategies and Lean tactics, ported modules to Lean v4.35.0 and drafted metadata.
 review:
   status: self-assessed
-  notes: >-
-    Verified against Lean/Mathlib v4.35.0 with strict autoImplicit disabled, pp.all statement equality,
-    axiom allowlist [propext, Quot.sound, Classical.choice], and three independent kernels (Lean default,
-    con-ron, nanoda).
+  notes: Markus Pattung selected the targets, compared statements with upstream, audited proof structure, hypotheses and scope, ran and reviewed verification with Lean default, con-ron and nanoda, and checked citations and provenance.
 acknowledgements: Built on Lean 4, Mathlib, and Formal Conjectures. See NOTICE for attribution.

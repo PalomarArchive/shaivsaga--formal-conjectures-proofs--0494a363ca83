@@ -14,26 +14,33 @@ def mixedMonoAPGuaranteeSet (k r : ℕ) : Set ℕ :=
     (∃ s : Finset (Icc 1 N), ({(s' : ℕ) | s' ∈ s}).IsAPOfLength k ∧ ∀ x ∈ s, coloring x = 0) ∨
     (∃ s : Finset (Icc 1 N), ({(s' : ℕ) | s' ∈ s}).IsAPOfLength r ∧ ∀ x ∈ s, coloring x = 1) }
 noncomputable def W (k r : ℕ) : ℕ := sInf (mixedMonoAPGuaranteeSet k r)
+/-- For W(3,r), the Hunter lower bound has log exponent 2 minus a term tending to zero. -/
 theorem green_14_lower_bound_hunter :
     ∃ c : ℝ, 0 < c ∧ ∃ (o : ℕ → ℝ) (_ : Tendsto o atTop (𝓝 0)),
     (fun (r : ℕ) => Real.exp (c * (Real.log r)^(2 - o r))) =O[atTop] (fun r => (W 3 r : ℝ)) := by
   sorry
+/-- The Green bound has log exponent 4/3 minus a term tending to zero. -/
 theorem green_14_lower_bound_green :
     ∃ c : ℝ, 0 < c ∧ ∃ (o : ℕ → ℝ) (_ : Tendsto o atTop (𝓝 0)),
     (fun (r : ℕ) => Real.exp (c * (Real.log r)^(4/3 - o r))) =O[atTop] fun r => (W 3 r : ℝ) := by
   sorry
+/-- W(3,r) dominates r^(2 − 1/log log r) up to a constant. -/
 theorem green_14_lower_bound_brown_landman_robertson :
     (fun (r : ℕ) => (r : ℝ)^(2 - 1 / Real.log (Real.log r))) =O[atTop] (fun r => (W 3 r : ℝ)) := by
   sorry
+/-- W(3,r) dominates (r/log r)² up to a constant. -/
 theorem green_14_lower_bound_li_shu :
     (fun (r : ℕ) => ((r : ℝ) / Real.log r)^2) =O[atTop] (fun r => (W 3 r : ℝ)) := by
   sorry
+/-- W(3,r) is not O(r²). -/
 theorem green_14_quadratic :
     ¬ (fun r => (W 3 r : ℝ)) =O[atTop] fun r => (r : ℝ) ^ 2 := by
   sorry
+/-- No natural power of r bounds W(3,r) up to a constant. -/
 theorem green_14_polynomial_k_eq_3 :
     ¬ ∃ d : ℕ, (fun r => (W 3 r : ℝ)) =O[atTop] fun r => (r : ℝ) ^ d := by
   sorry
+/-- It is false that every k ≥ 4 admits a polynomial upper bound in r. -/
 theorem green_14_polynomial :
     ¬ ∀ k ≥ 4, ∃ d : ℕ, (fun r => (W k r : ℝ)) =O[atTop] fun r => (r : ℝ) ^ d := by
   sorry
@@ -45,6 +52,7 @@ def E (n : ℕ) (A : Type*) [CommRing A] : Subgroup (Matrix.SpecialLinearGroup (
   Subgroup.closure
     {M | ∃ i j : Fin n, i ≠ j ∧ ∃ c : A,
       (M : Matrix (Fin n) (Fin n) A) = Matrix.transvection i j c}
+/-- For n ≥ 3, elementary transvections generate SLₙ over the integer Laurent polynomials. -/
 theorem kourovka_16_22.variants.suslin :
     ∀ n : ℕ, 3 ≤ n → E n (LaurentPolynomial ℤ) = ⊤ := by
   sorry
@@ -73,6 +81,7 @@ end SimpleGraph
 namespace WrittenOnTheWallII.GraphConjecture184
 open SimpleGraph
 open scoped Classical in
+/-- A connected 15-vertex graph refutes the proposed graph-square inequality for order > 1. -/
 theorem conjecture184 :
     ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
       G.Connected → 1 < Fintype.card α →
@@ -106,6 +115,7 @@ section FunctionFieldDiagonalOrbit
 variable (F : Type u) [Field F] [Fintype F]
 noncomputable def polyToLaurent : F[X] →+* F⸨X⸩ :=
   Polynomial.eval₂RingHom HahnSeries.C (HahnSeries.single (-1 : ℤ) 1)
+/-- Over finite fields of characteristic 3, 5, 7 or 11, some diagonal orbit has compact closure but is not closed. -/
 theorem huang_shi_theorem_1_2
     (hchar : ringChar F ∈ ({3, 5, 7, 11} : Finset ℕ)) :
     ∃ z : SL(4, F⸨X⸩) ⧸ (  Matrix.SpecialLinearGroup.map
@@ -134,11 +144,13 @@ open MvPolynomial
 namespace EisenbudGreenHarris
 attribute [local instance] MvPolynomial.gradedAlgebra
 variable {n : ℕ} {k : Type*} [Field k]
+/-- Every homogeneous ideal over a field has the Hilbert function of a lex ideal. -/
 theorem eisenbud_green_harris.variants.macaulay (I : Ideal (MvPolynomial (Fin n) k))
     (hI : I.IsHomogeneous (homogeneousSubmodule (Fin n) k)) :
     ∃ L : Ideal (MvPolynomial (Fin n) k), IsLexIdeal L ∧
       ∀ e, hilbertFunction I e = hilbertFunction L e := by
   sorry
+/-- For a homogeneous ideal containing the first c ≤ n pure powers with nondecreasing exponents, a lex ideal plus those powers has the same Hilbert function. -/
 theorem eisenbud_green_harris.variants.clements_lindstrom {c : ℕ} (hc : c ≤ n) (d : Fin c → ℕ)
     (hd : Monotone d) (I : Ideal (MvPolynomial (Fin n) k))
     (hI : I.IsHomogeneous (homogeneousSubmodule (Fin n) k)) (hIp : purePowersIdeal hc d ≤ I) :
@@ -147,30 +159,6 @@ theorem eisenbud_green_harris.variants.clements_lindstrom {c : ℕ} (hc : c ≤ 
   sorry
 end EisenbudGreenHarris
 end EisenbudGreenHarris
-section Green56U3CharTwo
-abbrev 𝔽 (p n : ℕ) := Fin n → ZMod p
-noncomputable def multiplicativeDerivative {G : Type*} [AddGroup G] (h : G) (f : G → ℂ) : G → ℂ :=
-  fun x ↦ f x * star (f (x + h))
-namespace Green56
-noncomputable def iterDeriv {G : Type*} [AddCommGroup G] :
-    (k : ℕ) → (Fin k → G) → (G → ℂ) → (G → ℂ)
-  | 0, _, f => f
-  | k + 1, h, f => multiplicativeDerivative (h 0) (iterDeriv k (Fin.tail h) f)
-noncomputable def gowersNormPow {G : Type*} [AddCommGroup G] [Fintype G] (k : ℕ) (f : G → ℂ) :
-    ℝ :=
-  (((Fintype.card G : ℂ) ^ (k + 1))⁻¹ * ∑ x : G, ∑ h : Fin k → G, iterDeriv k h f x).re
-noncomputable def phaseCorrelation (p n : ℕ) [Fact p.Prime] (f : 𝔽 p n → ℂ)
-    (ψ : MvPolynomial (Fin n) (ZMod p)) : ℝ :=
-  ‖(1 / (p ^ n : ℂ)) * ∑ x : 𝔽 p n, f x * ZMod.stdAddChar (-(MvPolynomial.eval x ψ))‖
-theorem green_56.variants.s_two_char_two :
-    ∃ c C : ℝ, 0 < c ∧ 0 < C ∧
-      ∀ (n : ℕ) (f : 𝔽 2 n → ℂ), (∀ x, ‖f x‖ ≤ 1) →
-        ∀ δ : ℝ, 0 < δ → δ ≤ 1 → δ ^ 2 ^ 3 ≤ gowersNormPow 3 f →
-          ∃ P : MvPolynomial (Fin n) (ZMod 2), P.totalDegree ≤ 2 ∧
-            c * δ ^ C ≤ phaseCorrelation 2 n f P := by
-  sorry
-end Green56
-end Green56U3CharTwo
 section TightClosureBrennerMonsky
 namespace TightClosure
 def frobeniusBracketPower {R : Type*} [CommRing R] (p : ℕ) (I : Ideal R) (e : ℕ) : Ideal R :=
@@ -180,6 +168,7 @@ def nonMinimalPrimeMultipliers (R : Type*) [CommRing R] : Set R :=
 def InTightClosure {R : Type*} [CommRing R] (p : ℕ) (I : Ideal R) (x : R) : Prop :=
   ∃ c ∈ nonMinimalPrimeMultipliers R,
     ∀ᶠ e : ℕ in Filter.atTop, c * x ^ (p ^ e) ∈ frobeniusBracketPower p I e
+/-- Tight closure can fail to commute with localization of a Noetherian domain of prime characteristic away from zero. -/
 theorem brenner_monsky_tight_closure_localization :
     ¬ ∀ (p : ℕ) [Fact p.Prime] (R : Type) [CommRing R] [IsDomain R] [IsNoetherianRing R]
         [CharP R p] (I : Ideal R) (S : Submonoid R), (0 : R) ∉ S →

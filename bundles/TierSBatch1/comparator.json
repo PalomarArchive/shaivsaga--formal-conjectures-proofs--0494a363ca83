@@ -14,7 +14,6 @@
     "Margulis.huang_shi_theorem_1_2",
     "EisenbudGreenHarris.eisenbud_green_harris.variants.macaulay",
     "EisenbudGreenHarris.eisenbud_green_harris.variants.clements_lindstrom",
-    "Green56.green_56.variants.s_two_char_two",
     "TightClosure.brenner_monsky_tight_closure_localization"
   ],
   "definition_names": [
@@ -36,11 +35,6 @@
     "MvPolynomial.IsMonomialIdeal",
     "MvPolynomial.IsLexIdeal",
     "MvPolynomial.purePowersIdeal",
-    "𝔽",
-    "multiplicativeDerivative",
-    "Green56.iterDeriv",
-    "Green56.gowersNormPow",
-    "Green56.phaseCorrelation",
     "TightClosure.frobeniusBracketPower",
     "TightClosure.nonMinimalPrimeMultipliers",
     "TightClosure.InTightClosure"

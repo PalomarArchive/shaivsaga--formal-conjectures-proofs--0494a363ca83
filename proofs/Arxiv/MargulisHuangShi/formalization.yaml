@@ -8,10 +8,9 @@ project:
   responsible_maintainers:
   - Markus Pattung
   license: Apache-2.0
-  description: 'Self-contained Lean 4 / Mathlib formalization of Theorem 1.2 of Zuo Lin, Shucheng Huang, and
-    Ronggang Shi (arXiv:2504.17644 / J. Mod. Dyn. 2026) on counterexamples to the positive-characteristic Margulis
-    conjecture: over any finite field F of characteristic p in {3, 5, 7, 11} (proved for all odd characteristics
-    via an even-odd descent adapted from Lai-Sprang arXiv:2606.00633), there exists a point in SL_4(F((t^-1)))
+  description: 'Self-contained Lean 4 / Mathlib formalization of Theorem 1.2 of Qianlin Huang and
+    Ronggang Shi (arXiv:2504.17644v3) on counterexamples to the positive-characteristic Margulis
+    conjecture: over any finite field F of characteristic p in {3, 5, 7, 11} (using an even-odd descent adapted from Lai-Sprang arXiv:2606.00633), there exists a point in SL_4(F((t^-1)))
     / SL_4(F[t]) whose diagonal orbit has compact closure yet is not closed.'
 repository:
   role: substantive-development
@@ -23,18 +22,18 @@ classification:
   - 37A17
   - 11J61
 sources:
-- title: Counterexamples to the Margulis conjecture in positive characteristic
+- title: Bounded diagonal orbits in homogeneous spaces over function fields
   authors:
-  - Shucheng Huang
+  - Qianlin Huang
   - Ronggang Shi
-  id: https://arxiv.org/abs/2504.17644
-  location: arXiv:2504.17644 (2025), Theorem 1.2
+  id: https://arxiv.org/abs/2504.17644v3
+  location: arXiv:2504.17644v3 (2025), Theorem 1.2
   type: preprint
   relationship: formalizes
   author_endorsement: not-contacted
-- title: Even-odd descent for bounded diagonal orbits in positive characteristic
+- title: On the P(t)-adic Littlewood conjecture in odd characteristics
   authors:
-  - King Fai Lai
+  - Li Lai
   - Johannes Sprang
   id: https://arxiv.org/abs/2606.00633
   location: arXiv:2606.00633 (2026), Proposition 2.3
@@ -47,7 +46,7 @@ related_formalizations:
   note: Proves Margulis.huang_shi_theorem_1_2 verbatim with exact upstream definitions.
 status:
   scope: Proves existence of a bounded non-closed diagonal orbit in SL_4(F((t^-1)))/SL_4(F[t]) for finite fields
-    of characteristic 3, 5, 7, 11 (and in fact any odd characteristic).
+    of characteristic 3, 5, 7, 11.
   sorry_count: 0
   sorry_in_definitions: 0
   main_results:
