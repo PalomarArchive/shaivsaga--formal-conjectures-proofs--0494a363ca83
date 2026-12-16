@@ -1,0 +1,53 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Green14.green_14_lower_bound_hunter",
+    "Green14.green_14_lower_bound_green",
+    "Green14.green_14_lower_bound_brown_landman_robertson",
+    "Green14.green_14_lower_bound_li_shu",
+    "Green14.green_14_quadratic",
+    "Green14.green_14_polynomial_k_eq_3",
+    "Green14.green_14_polynomial",
+    "Kourovka.Problem16_22.kourovka_16_22.variants.suslin",
+    "WrittenOnTheWallII.GraphConjecture184.conjecture184",
+    "Margulis.huang_shi_theorem_1_2",
+    "EisenbudGreenHarris.eisenbud_green_harris.variants.macaulay",
+    "EisenbudGreenHarris.eisenbud_green_harris.variants.clements_lindstrom",
+    "Green56.green_56.variants.s_two_char_two",
+    "TightClosure.brenner_monsky_tight_closure_localization"
+  ],
+  "definition_names": [
+    "Set.IsAPOfLengthWith",
+    "Set.IsAPOfLength",
+    "Green14.mixedMonoAPGuaranteeSet",
+    "Green14.W",
+    "Kourovka.Problem16_22.E",
+    "SimpleGraph.graphSquare",
+    "SimpleGraph.maxEccentricityVertices",
+    "SimpleGraph.Ls",
+    "SimpleGraph.largestInducedBipartiteSubgraphSize",
+    "SimpleGraph.b",
+    "Matrix.GeneralLinearGroup.diagonalHom",
+    "Matrix.GeneralLinearGroup.diagonalSubgroup",
+    "Matrix.SpecialLinearGroup.diagonalSubgroup",
+    "Margulis.polyToLaurent",
+    "MvPolynomial.hilbertFunction",
+    "MvPolynomial.IsMonomialIdeal",
+    "MvPolynomial.IsLexIdeal",
+    "MvPolynomial.purePowersIdeal",
+    "𝔽",
+    "multiplicativeDerivative",
+    "Green56.iterDeriv",
+    "Green56.gowersNormPow",
+    "Green56.phaseCorrelation",
+    "TightClosure.frobeniusBracketPower",
+    "TightClosure.nonMinimalPrimeMultipliers",
+    "TightClosure.InTightClosure"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

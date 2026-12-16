@@ -131,12 +131,19 @@ def check_lean_sources() -> int:
 
 def check_subprojects() -> int:
     proofs_dir = ROOT / "proofs"
-    subprojects = sorted({p.parent for p in proofs_dir.rglob("lakefile.toml")})
+    proof_subprojects = sorted({p.parent for p in proofs_dir.rglob("lakefile.toml")})
+    bundles_dir = ROOT / "bundles"
+    bundle_subprojects = (
+        sorted({p.parent for p in bundles_dir.rglob("lakefile.toml")})
+        if bundles_dir.is_dir()
+        else []
+    )
     status = json.loads((ROOT / "STATUS.json").read_text(encoding="utf-8"))
     expected_main = status["summary"]["by_stage_bundles"]["AZURE_TRIPLE_VERIFIED_MAIN"]
-    assert len(subprojects) == expected_main and len(subprojects) >= 21, (
-        f"Expected {expected_main} subprojects on main, found {len(subprojects)}"
+    assert len(proof_subprojects) == expected_main and len(proof_subprojects) >= 21, (
+        f"Expected {expected_main} subprojects on main, found {len(proof_subprojects)}"
     )
+    subprojects = proof_subprojects + bundle_subprojects
     for proj in subprojects:
         rel = proj.relative_to(ROOT).as_posix()
         tc = (proj / "lean-toolchain").read_text(encoding="utf-8").strip()
@@ -161,11 +168,12 @@ def check_subprojects() -> int:
         assert imps and all(i == "Mathlib" or i.startswith("Mathlib.") for i in imps), f"{rel}: bad Challenge imports {imps}"
         assert not re.search(r"(?m)^.*import .*\bChallenge\b", sol_txt), f"{rel}: Solution imports Challenge"
 
-        for lf in proj.glob("*.lean"):
-            if lf.name == ch_path.name:
+        for lf in sorted(proj.rglob("*.lean")):
+            rel_parts = lf.relative_to(proj).parts
+            if lf.name == ch_path.name or "audit" in rel_parts:
                 continue
             m = FORBIDDEN_SOL_RE.search(lf.read_text(encoding="utf-8"))
-            assert not m, f"{rel}/{lf.name}: forbidden token {m.group(0)!r}"
+            assert not m, f"{rel}/{lf.relative_to(proj).as_posix()}: forbidden token {m.group(0)!r}"
 
         fy_path = proj / "formalization.yaml"
         assert fy_path.is_file(), f"{rel}: missing formalization.yaml"
