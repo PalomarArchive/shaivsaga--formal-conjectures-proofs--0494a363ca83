@@ -16,7 +16,7 @@ limitations under the License.
 module
 public import Mathlib
 @[expose] public section
-namespace Arxiv.«2610.09474»
+namespace Arxiv.MonomialCayleyGraphs
 
 open SimpleGraph
 
@@ -1479,4 +1479,4 @@ theorem counterexample_degree_lower_bound (α : ℂ) (hα : ‖α‖ = 1)
 
 end
 
-end Arxiv.«2610.09474»
+end Arxiv.MonomialCayleyGraphs

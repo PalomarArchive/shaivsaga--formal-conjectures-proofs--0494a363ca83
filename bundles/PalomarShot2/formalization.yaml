@@ -264,7 +264,7 @@ status:
   - declaration: Erdos635.erdos_635.variants.logarithmic_lower_bound
     file: PalomarShot2/Erdos635.lean
     comparator_config: comparator.json
-  - declaration: Arxiv.«2610.09474».chromaticNumber_le_four_of_natDegree_le_17
+  - declaration: Arxiv.MonomialCayleyGraphs.chromaticNumber_le_four_of_natDegree_le_17
     file: PalomarShot2/MonomialCayleyGraphs.lean
     comparator_config: comparator.json
   - declaration: Erdos256.log_fStar_isBigO_sqrt

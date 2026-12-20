@@ -8,7 +8,7 @@
     "Erdos961.erdos_961.variants.erdos_upper_bound",
     "Erdos635.erdos_635.parts.ii",
     "Erdos635.erdos_635.variants.logarithmic_lower_bound",
-    "Arxiv.«2610.09474».chromaticNumber_le_four_of_natDegree_le_17",
+    "Arxiv.MonomialCayleyGraphs.chromaticNumber_le_four_of_natDegree_le_17",
     "Erdos256.log_fStar_isBigO_sqrt",
     "WrittenOnTheWallII.GraphConjecture327.least_counterexample_order",
     "WrittenOnTheWallII.GraphConjecture181.conjecture181_order12"
@@ -31,7 +31,7 @@
     "Erdos961.Erdos961Prop",
     "Erdos961.f",
     "Erdos635.IsAdmissible",
-    "Arxiv.«2610.09474».monomialCayleyGraph",
+    "Arxiv.MonomialCayleyGraphs.monomialCayleyGraph",
     "Erdos256.supNorm",
     "Erdos256.fStar",
     "SimpleGraph.IsDominating",
