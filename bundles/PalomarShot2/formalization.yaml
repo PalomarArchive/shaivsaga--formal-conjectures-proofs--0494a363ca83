@@ -11,16 +11,15 @@ project:
     communication bound is O(√r log₂ r + 1) for real matrix rank r. The proof derives it from a stronger root-rank
     estimate. The range of n ↦ n + φ(n) has positive lower density (Erdős 822). For Erdős 961, eventually f(k)
     < 3k/log k. For Erdős 635 the upper density bound is 1/2 for each fixed t ≥ 1. At t = 2 admissible sets
-    attain at least N/2 + c log N for some c > 0 and all sufficiently large N. Anick’s assertion holds for
-    positive degrees over infinite fields in one to three variables. The monomial Cayley graph of a unit complex
-    generator has chromatic number at most four when its minimal polynomial over ℚ has natural degree at most
-    17. Davidson’s Theorem 4.9 covers degrees through 8. The unrestricted and three-color conjectures remain
-    outside this claim. For strictly increasing positive exponents, log f*(n) = O(√(n log n)), removing the
-    log log n factor in the Bourgain–Chang comparison for Erdős 256. The repeated-exponent question is outside
-    this scope. For Written on the Wall II 327, IsLeast gives minimum counterexample order 12. Firsching and
-    Žužić already found an order-12 witness. The comparison concerns minimality. For Written on the Wall II
-    181, a connected 12-vertex graph violates the inequality. The previously documented triangular graph T(7)
-    has 21 vertices. No minimality claim is made.
+    attain at least N/2 + c log N for some c > 0 and all sufficiently large N. The monomial Cayley graph of
+    a unit complex generator has chromatic number at most four when its minimal polynomial over ℚ has natural
+    degree at most 17. Davidson’s Theorem 4.9 covers degrees through 8. The unrestricted and three-color conjectures
+    remain outside this claim. For strictly increasing positive exponents, log f*(n) = O(√(n log n)), removing
+    the log log n factor in the Bourgain–Chang comparison for Erdős 256. The repeated-exponent question is
+    outside this scope. For Written on the Wall II 327, IsLeast gives minimum counterexample order 12. Firsching
+    and Žužić already found an order-12 witness. The comparison concerns minimality. For Written on the Wall
+    II 181, a connected 12-vertex graph violates the inequality. The previously documented triangular graph
+    T(7) has 21 vertices. No minimality claim is made.
 repository:
   role: substantive-development
 automation:
@@ -40,7 +39,6 @@ classification:
   - math.RT
   - cs.CC
   - math.NT
-  - math.AC
   - math.CO
   msc2020:
   - 20C20
@@ -48,7 +46,6 @@ classification:
   - 11N37
   - 11N25
   - 11B05
-  - 13D40
   - 05C15
   - 11C08
   - 05C69
@@ -71,9 +68,6 @@ related_formalizations:
   relationship: builds-on
   note: For Erdős 635 the upper density bound is 1/2 for each fixed t ≥ 1. At t = 2 admissible sets attain
     at least N/2 + c log N for some c > 0 and all sufficiently large N.
-- id: https://github.com/google-deepmind/formal-conjectures/blob/70ff9daba9339d32f1b828ba453acad1ed4defbb/FormalConjectures/Wikipedia/FrobergConjecture.lean
-  relationship: builds-on
-  note: Anick’s assertion holds for positive degrees over infinite fields in one to three variables.
 - id: https://github.com/google-deepmind/formal-conjectures/blob/70ff9daba9339d32f1b828ba453acad1ed4defbb/FormalConjectures/Arxiv/2610.09474/MonomialCayleyGraphs.lean
   relationship: builds-on
   note: The monomial Cayley graph of a unit complex generator has chromatic number at most four when its minimal
@@ -124,9 +118,6 @@ related_formalizations:
 - id: proofs/ErdosProblems/Erdos635
   relationship: builds-on
   note: Standalone solution included verbatim in PalomarShot2/Erdos635.lean.
-- id: proofs/Wikipedia/FrobergConjecture_AnickThreeVars
-  relationship: builds-on
-  note: Standalone solution included verbatim in PalomarShot2/FrobergConjecture_AnickThreeVars.lean.
 - id: proofs/Arxiv/MonomialCayleyGraphs
   relationship: builds-on
   note: Standalone solution included verbatim in PalomarShot2/MonomialCayleyGraphs.lean.
@@ -197,21 +188,6 @@ sources:
   type: paper
   relationship: background
   author_endorsement: not-contacted
-- title: Thin algebras of embedding dimension three
-  authors:
-  - David J. Anick
-  location: J. Algebra 100 (1986), 235–259
-  type: paper
-  relationship: background
-  author_endorsement: not-contacted
-- title: An inequality for Hilbert series of graded algebras
-  authors:
-  - Ralf Fröberg
-  location: Math. Scand. 56 (1985), 117–144
-  type: paper
-  relationship: background
-  author_endorsement: not-contacted
-  id: https://doi.org/10.7146/math.scand.a-12092
 - title: 'Coloring Monomial Cayley Graphs: The One-Parameter Case'
   authors:
   - Jonathan Davidson
@@ -255,16 +231,15 @@ status:
     communication bound is O(√r log₂ r + 1) for real matrix rank r. The proof derives it from a stronger root-rank
     estimate. The range of n ↦ n + φ(n) has positive lower density (Erdős 822). For Erdős 961, eventually f(k)
     < 3k/log k. For Erdős 635 the upper density bound is 1/2 for each fixed t ≥ 1. At t = 2 admissible sets
-    attain at least N/2 + c log N for some c > 0 and all sufficiently large N. Anick’s assertion holds for
-    positive degrees over infinite fields in one to three variables. The monomial Cayley graph of a unit complex
-    generator has chromatic number at most four when its minimal polynomial over ℚ has natural degree at most
-    17. Davidson’s Theorem 4.9 covers degrees through 8. The unrestricted and three-color conjectures remain
-    outside this claim. For strictly increasing positive exponents, log f*(n) = O(√(n log n)), removing the
-    log log n factor in the Bourgain–Chang comparison for Erdős 256. The repeated-exponent question is outside
-    this scope. For Written on the Wall II 327, IsLeast gives minimum counterexample order 12. Firsching and
-    Žužić already found an order-12 witness. The comparison concerns minimality. For Written on the Wall II
-    181, a connected 12-vertex graph violates the inequality. The previously documented triangular graph T(7)
-    has 21 vertices. No minimality claim is made.
+    attain at least N/2 + c log N for some c > 0 and all sufficiently large N. The monomial Cayley graph of
+    a unit complex generator has chromatic number at most four when its minimal polynomial over ℚ has natural
+    degree at most 17. Davidson’s Theorem 4.9 covers degrees through 8. The unrestricted and three-color conjectures
+    remain outside this claim. For strictly increasing positive exponents, log f*(n) = O(√(n log n)), removing
+    the log log n factor in the Bourgain–Chang comparison for Erdős 256. The repeated-exponent question is
+    outside this scope. For Written on the Wall II 327, IsLeast gives minimum counterexample order 12. Firsching
+    and Žužić already found an order-12 witness. The comparison concerns minimality. For Written on the Wall
+    II 181, a connected 12-vertex graph violates the inequality. The previously documented triangular graph
+    T(7) has 21 vertices. No minimality claim is made.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -290,9 +265,6 @@ status:
   - declaration: Erdos635.erdos_635.variants.logarithmic_lower_bound
     file: PalomarShot2/Erdos635.lean
     comparator_config: comparator.json
-  - declaration: FrobergConjecture.anick_three_variables
-    file: PalomarShot2/FrobergConjecture_AnickThreeVars.lean
-    comparator_config: comparator.json
   - declaration: Arxiv.«2610.09474».chromaticNumber_le_four_of_natDegree_le_17
     file: PalomarShot2/MonomialCayleyGraphs.lean
     comparator_config: comparator.json
@@ -307,5 +279,3 @@ status:
     comparator_config: comparator.json
 acknowledgements: Statements and applicable definitions by the Formal Conjectures Authors under Apache-2.0.
   Built with Lean and Mathlib.
-
-# FröbergConjecture_AnickThreeVars is deferred to PalomarShot3 after an umbrella statement-parity mismatch.
