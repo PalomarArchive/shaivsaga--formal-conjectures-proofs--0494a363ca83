@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "LogRankConjecture.lovett_root_rank_bound"
+  ],
+  "definition_names": [
+    "LogRankConjecture.Protocol",
+    "LogRankConjecture.Protocol.eval",
+    "LogRankConjecture.Protocol.depth",
+    "LogRankConjecture.detCommComplexity",
+    "LogRankConjecture.commMatrix"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

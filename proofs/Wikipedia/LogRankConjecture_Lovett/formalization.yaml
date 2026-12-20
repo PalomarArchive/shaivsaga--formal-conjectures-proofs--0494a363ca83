@@ -1,0 +1,68 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: LogRankConjecture_Lovett
+  authors:
+  - Markus Pattung
+  responsible_maintainers:
+  - Markus Pattung
+  license: Apache-2.0
+  description: Lovett’s deterministic communication bound is O(√r log₂ r + 1) for real matrix rank r. The proof
+    derives it from a stronger root-rank estimate.
+repository:
+  role: substantive-development
+automation:
+  methods:
+  - method: agent
+    framework: Human-directed AI-assisted Lean formalization
+    tool_setup: Lean and Mathlib v4.35.0, leanexport, con-ron, nanoda, and Lake Comparator.
+    prompting_notes: AI agents developed proof strategies and tactics under human direction. Codex adapted
+      the selected proofs to Lean 4.35.0 and ran the checks. External kernel checks apply to the assembled
+      bundle.
+review:
+  status: self-assessed
+  notes: Markus Pattung selected the targets, fixed their scope and directed verification. AI agents prepared
+    the Lean ports, compared declarations, checked logs and drafted metadata. Independent human review is pending.
+classification:
+  arxiv:
+  - cs.CC
+  msc2020:
+  - 68Q17
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/70ff9daba9339d32f1b828ba453acad1ed4defbb/FormalConjectures/Wikipedia/LogRankConjecture.lean
+  relationship: builds-on
+  note: Lovett’s deterministic communication bound is O(√r log₂ r + 1) for real matrix rank r. The proof derives
+    it from a stronger root-rank estimate.
+sources:
+- title: Matrix discrepancy and the log-rank conjecture
+  authors:
+  - Benny Sudakov
+  - Istvan Tomon
+  id: https://arxiv.org/abs/2311.18524
+  location: arXiv:2311.18524 (2023)
+  type: preprint
+  relationship: formalizes
+  author_endorsement: not-contacted
+- title: Communication is bounded by root of rank
+  authors:
+  - Shachar Lovett
+  id: https://doi.org/10.1145/2724704
+  location: J. ACM 63 (2016), no. 1, Article 1, 1-9
+  type: paper
+  relationship: formalizes
+  author_endorsement: not-contacted
+status:
+  scope: Lovett’s deterministic communication bound is O(√r log₂ r + 1) for real matrix rank r. The proof derives
+    it from a stronger root-rank estimate.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+  main_results:
+  - declaration: LogRankConjecture.lovett_root_rank_bound
+    file: Solution.lean
+    comparator_config: comparator.json
+acknowledgements: Statements and applicable definitions by the Formal Conjectures Authors under Apache-2.0.
+  Built with Lean and Mathlib.

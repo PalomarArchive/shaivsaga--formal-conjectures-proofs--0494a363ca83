@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "BrauerKBConjecture.brauer_feit_quadratic_bound"
+  ],
+  "definition_names": [
+    "BrauerKBConjecture.AlgIntRing",
+    "BrauerKBConjecture.InLocalRing",
+    "BrauerKBConjecture.InLocalMaxIdeal",
+    "BrauerKBConjecture.IsIrrCharacter",
+    "BrauerKBConjecture.blockIdempotentCoeff",
+    "BrauerKBConjecture.centralCharVal",
+    "BrauerKBConjecture.IsPBlock",
+    "BrauerKBConjecture.IsDefectGroup"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

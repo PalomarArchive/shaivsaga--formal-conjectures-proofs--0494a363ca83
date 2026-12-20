@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos256.log_fStar_isBigO_sqrt"
+  ],
+  "definition_names": [
+    "Erdos256.supNorm",
+    "Erdos256.fStar"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

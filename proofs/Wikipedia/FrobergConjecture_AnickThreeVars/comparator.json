@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "FrobergConjecture.anick_three_variables"
+  ],
+  "definition_names": [
+    "MvPolynomial.hilbertFunction",
+    "FrobergConjecture.frobergRawCoeff",
+    "FrobergConjecture.frobergTruncatedCoeff",
+    "FrobergConjecture.quotientHilbertFunction"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

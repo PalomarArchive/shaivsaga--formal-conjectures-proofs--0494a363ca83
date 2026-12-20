@@ -1,0 +1,57 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: BrauerKB_BrauerFeit
+  authors:
+  - Markus Pattung
+  responsible_maintainers:
+  - Markus Pattung
+  license: Apache-2.0
+  description: Brauer–Feit gives |B| ≤ |D|²/4 + 1 for the specified block and defect group.
+repository:
+  role: substantive-development
+automation:
+  methods:
+  - method: agent
+    framework: Human-directed AI-assisted Lean formalization
+    tool_setup: Lean and Mathlib v4.35.0, leanexport, con-ron, nanoda, and Lake Comparator.
+    prompting_notes: AI agents developed proof strategies and tactics under human direction. Codex adapted
+      the selected proofs to Lean 4.35.0 and ran the checks. External kernel checks apply to the assembled
+      bundle.
+review:
+  status: self-assessed
+  notes: Markus Pattung selected the targets, fixed their scope and directed verification. AI agents prepared
+    the Lean ports, compared declarations, checked logs and drafted metadata. Independent human review is pending.
+classification:
+  arxiv:
+  - math.RT
+  msc2020:
+  - 20C20
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/70ff9daba9339d32f1b828ba453acad1ed4defbb/FormalConjectures/Wikipedia/BrauerKBConjecture.lean
+  relationship: builds-on
+  note: Brauer–Feit gives |B| ≤ |D|²/4 + 1 for the specified block and defect group.
+sources:
+- title: On the number of irreducible characters of finite groups in a given block
+  authors:
+  - Richard Brauer
+  - Walter Feit
+  location: Proc. Natl. Acad. Sci. USA 45 (1959), 361–365
+  type: paper
+  relationship: background
+  author_endorsement: not-contacted
+  id: https://doi.org/10.1073/pnas.45.3.361
+status:
+  scope: Brauer–Feit gives |B| ≤ |D|²/4 + 1 for the specified block and defect group.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+  main_results:
+  - declaration: BrauerKBConjecture.brauer_feit_quadratic_bound
+    file: Solution.lean
+    comparator_config: comparator.json
+acknowledgements: Statements and applicable definitions by the Formal Conjectures Authors under Apache-2.0.
+  Built with Lean and Mathlib.

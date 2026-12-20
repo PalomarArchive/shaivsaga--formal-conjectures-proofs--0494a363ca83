@@ -1,0 +1,71 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: MonomialCayleyGraphs
+  authors:
+  - Markus Pattung
+  responsible_maintainers:
+  - Markus Pattung
+  license: Apache-2.0
+  description: The monomial Cayley graph of a unit complex generator has chromatic number at most four when
+    its minimal polynomial over ℚ has natural degree at most 17. Davidson’s Theorem 4.9 covers degrees through
+    8. The unrestricted and three-color conjectures remain outside this claim.
+repository:
+  role: substantive-development
+automation:
+  methods:
+  - method: agent
+    framework: Human-directed AI-assisted Lean formalization
+    tool_setup: Lean and Mathlib v4.35.0, leanexport, con-ron, nanoda, and Lake Comparator.
+    prompting_notes: AI agents developed proof strategies and tactics under human direction. Codex adapted
+      the selected proofs to Lean 4.35.0 and ran the checks. External kernel checks apply to the assembled
+      bundle.
+review:
+  status: self-assessed
+  notes: Markus Pattung selected the targets, fixed their scope and directed verification. AI agents prepared
+    the Lean ports, compared declarations, checked logs and drafted metadata. Independent human review is pending.
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C15
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/70ff9daba9339d32f1b828ba453acad1ed4defbb/FormalConjectures/Arxiv/2610.09474/MonomialCayleyGraphs.lean
+  relationship: builds-on
+  note: The monomial Cayley graph of a unit complex generator has chromatic number at most four when its minimal
+    polynomial over ℚ has natural degree at most 17. Davidson’s Theorem 4.9 covers degrees through 8. The unrestricted
+    and three-color conjectures remain outside this claim.
+- id: https://github.com/shaivsaga/formal-math-shelf/blob/60781f43a1a3cee016196e27d14b126774cb976d/results/monomial-cayley-graphs/Solution.lean
+  relationship: builds-on
+  note: Original Lean proof from Formal Math Shelf, concept DOI 10.5281/zenodo.25416057.
+sources:
+- title: 'Coloring Monomial Cayley Graphs: The One-Parameter Case'
+  authors:
+  - Jonathan Davidson
+  location: Theorem 4.9
+  type: preprint
+  relationship: background
+  author_endorsement: not-contacted
+  id: https://arxiv.org/abs/2610.09474
+- title: Formal Math Shelf
+  authors:
+  - Markus Pattung
+  location: Version 0.3.0, selected Lean results
+  relationship: adapts
+  id: https://doi.org/10.5281/zenodo.25416057
+status:
+  scope: The monomial Cayley graph of a unit complex generator has chromatic number at most four when its minimal
+    polynomial over ℚ has natural degree at most 17. Davidson’s Theorem 4.9 covers degrees through 8. The unrestricted
+    and three-color conjectures remain outside this claim.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+  main_results:
+  - declaration: Arxiv.«2610.09474».chromaticNumber_le_four_of_natDegree_le_17
+    file: Solution.lean
+    comparator_config: comparator.json
+acknowledgements: Statements and applicable definitions by the Formal Conjectures Authors under Apache-2.0.
+  Built with Lean and Mathlib.

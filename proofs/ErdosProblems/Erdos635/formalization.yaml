@@ -1,0 +1,68 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Erdos635
+  authors:
+  - Markus Pattung
+  responsible_maintainers:
+  - Markus Pattung
+  license: Apache-2.0
+  description: For Erdős 635 the upper density bound is 1/2 for each fixed t ≥ 1. At t = 2 admissible sets
+    attain at least N/2 + c log N for some c > 0 and all sufficiently large N.
+repository:
+  role: substantive-development
+automation:
+  methods:
+  - method: agent
+    framework: Human-directed AI-assisted Lean formalization
+    tool_setup: Lean and Mathlib v4.35.0, leanexport, con-ron, nanoda, and Lake Comparator.
+    prompting_notes: AI agents developed proof strategies and tactics under human direction. Codex adapted
+      the selected proofs to Lean 4.35.0 and ran the checks. External kernel checks apply to the assembled
+      bundle.
+review:
+  status: self-assessed
+  notes: Markus Pattung selected the targets, fixed their scope and directed verification. AI agents prepared
+    the Lean ports, compared declarations, checked logs and drafted metadata. Independent human review is pending.
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11B05
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/70ff9daba9339d32f1b828ba453acad1ed4defbb/FormalConjectures/ErdosProblems/635.lean
+  relationship: builds-on
+  note: For Erdős 635 the upper density bound is 1/2 for each fixed t ≥ 1. At t = 2 admissible sets attain
+    at least N/2 + c log N for some c > 0 and all sufficiently large N.
+sources:
+- title: A Miscellany of Erdős Problems
+  authors:
+  - Richard K. Guy
+  location: Amer. Math. Monthly 90 (1983), 118–120
+  type: paper
+  relationship: background
+  author_endorsement: not-contacted
+- title: Erdős and the Integers
+  authors:
+  - Imre Z. Ruzsa
+  location: J. Number Theory 79 (1999), 115–163
+  type: paper
+  relationship: background
+  author_endorsement: not-contacted
+status:
+  scope: For Erdős 635 the upper density bound is 1/2 for each fixed t ≥ 1. At t = 2 admissible sets attain
+    at least N/2 + c log N for some c > 0 and all sufficiently large N.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+  main_results:
+  - declaration: Erdos635.erdos_635.parts.ii
+    file: Solution.lean
+    comparator_config: comparator.json
+  - declaration: Erdos635.erdos_635.variants.logarithmic_lower_bound
+    file: Solution.lean
+    comparator_config: comparator.json
+acknowledgements: Statements and applicable definitions by the Formal Conjectures Authors under Apache-2.0.
+  Built with Lean and Mathlib.

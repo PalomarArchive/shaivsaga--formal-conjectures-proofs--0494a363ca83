@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WrittenOnTheWallII.GraphConjecture327.least_counterexample_order"
+  ],
+  "definition_names": [
+    "SimpleGraph.IsDominating",
+    "SimpleGraph.IsNDominatingSet",
+    "SimpleGraph.dominationNumber",
+    "SimpleGraph.IsNIndepDominatingSet",
+    "SimpleGraph.indepDominationNumber",
+    "SimpleGraph.IsTotalDominatingSet",
+    "SimpleGraph.IsMinimalTotalDominatingSet",
+    "SimpleGraph.IsWellTotallyDominated"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

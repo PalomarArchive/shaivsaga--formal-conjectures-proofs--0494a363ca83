@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Arxiv.«2610.09474».chromaticNumber_le_four_of_natDegree_le_17"
+  ],
+  "definition_names": [
+    "Arxiv.«2610.09474».monomialCayleyGraph"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

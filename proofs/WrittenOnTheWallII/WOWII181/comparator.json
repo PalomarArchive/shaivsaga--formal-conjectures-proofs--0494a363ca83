@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WrittenOnTheWallII.GraphConjecture181.conjecture181_order12"
+  ],
+  "definition_names": [
+    "SimpleGraph.graphSquare",
+    "SimpleGraph.maxEccentricityVertices",
+    "SimpleGraph.Ls",
+    "SimpleGraph.largestInducedBipartiteSubgraphSize",
+    "SimpleGraph.b",
+    "WrittenOnTheWallII.GraphConjecture181.squarePeripheryAverage"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

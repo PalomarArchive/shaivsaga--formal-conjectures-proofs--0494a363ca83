@@ -1,0 +1,53 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "BrauerKBConjecture.brauer_feit_quadratic_bound",
+    "LogRankConjecture.lovett_root_rank_bound",
+    "Erdos822.erdos_822",
+    "Erdos961.erdos_961.variants.erdos_upper_bound",
+    "Erdos635.erdos_635.parts.ii",
+    "Erdos635.erdos_635.variants.logarithmic_lower_bound",
+    "Arxiv.\u00ab2610.09474\u00bb.chromaticNumber_le_four_of_natDegree_le_17",
+    "Erdos256.log_fStar_isBigO_sqrt",
+    "WrittenOnTheWallII.GraphConjecture327.least_counterexample_order",
+    "WrittenOnTheWallII.GraphConjecture181.conjecture181_order12"
+  ],
+  "definition_names": [
+    "BrauerKBConjecture.AlgIntRing",
+    "BrauerKBConjecture.InLocalRing",
+    "BrauerKBConjecture.InLocalMaxIdeal",
+    "BrauerKBConjecture.IsIrrCharacter",
+    "BrauerKBConjecture.blockIdempotentCoeff",
+    "BrauerKBConjecture.centralCharVal",
+    "BrauerKBConjecture.IsPBlock",
+    "BrauerKBConjecture.IsDefectGroup",
+    "LogRankConjecture.detCommComplexity",
+    "LogRankConjecture.commMatrix",
+    "Set.partialDensity",
+    "Set.lowerDensity",
+    "Erdos961.Erdos961Prop",
+    "Erdos961.f",
+    "Erdos635.IsAdmissible",
+    "Arxiv.\u00ab2610.09474\u00bb.monomialCayleyGraph",
+    "Erdos256.supNorm",
+    "Erdos256.fStar",
+    "SimpleGraph.IsDominating",
+    "SimpleGraph.dominationNumber",
+    "SimpleGraph.indepDominationNumber",
+    "SimpleGraph.IsTotalDominatingSet",
+    "SimpleGraph.IsMinimalTotalDominatingSet",
+    "SimpleGraph.IsWellTotallyDominated",
+    "SimpleGraph.graphSquare",
+    "SimpleGraph.maxEccentricityVertices",
+    "SimpleGraph.Ls",
+    "SimpleGraph.largestInducedBipartiteSubgraphSize",
+    "SimpleGraph.b",
+    "WrittenOnTheWallII.GraphConjecture181.squarePeripheryAverage"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
