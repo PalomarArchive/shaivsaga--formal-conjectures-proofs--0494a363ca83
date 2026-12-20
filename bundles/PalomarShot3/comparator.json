@@ -1,0 +1,30 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Arxiv.«2611.07082».C_cert_lt_0671",
+    "Arxiv.«2611.07082».k4_free_balanced_bipartition_below_0671",
+    "Arxiv.«2611.07082».k4_free_balanced_bipartition_0671",
+    "Game7.Round3.w5_exact_upper",
+    "Game7.Round3.w5_exact_lower",
+    "Game7.Round3.w5_asymptotic_sharp",
+    "FrobergConjecture.anick_three_variables"
+  ],
+  "definition_names": [
+    "Arxiv.«2611.07082».innerEdges",
+    "Game7.FinalClosure.C_cert_rat",
+    "Game7.FinalClosure.C_cert",
+    "Game7.Round3.W5",
+    "Game7.Round3.w5BlowUp",
+    "Game7.Round3.w5Cut",
+    "MvPolynomial.hilbertFunction",
+    "FrobergConjecture.frobergRawCoeff",
+    "FrobergConjecture.frobergTruncatedCoeff",
+    "FrobergConjecture.quotientHilbertFunction"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

@@ -1,0 +1,93 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: PalomarShot3
+  authors:
+  - Markus Pattung
+  responsible_maintainers:
+  - Markus Pattung
+  license: Apache-2.0
+  description: Game 7 gives an unconditional asymptotic bound for balanced bipartitions of K₄-free graphs
+    with certificate constant strictly below 0.0671. For the weighted five-wheel blow-up family the exact
+    normalized bound is 425/6498, and any smaller universal asymptotic coefficient fails. Anick’s assertion
+    holds for positive degrees over infinite fields in one to three variables.
+repository:
+  role: substantive-development
+automation:
+  methods:
+  - method: agent
+    framework: Human-directed AI-assisted Lean formalization
+    tool_setup: Game 7 module-chain and W₅ receipts use Lean v4.34.1. The standalone Anick port uses Lean
+      v4.35.0.
+    prompting_notes: Agents developed and packaged the proofs. The assembled v4.35.0 Comparator run is pending.
+review:
+  status: self-assessed
+  notes: The bundle is staged for Comparator verification.
+classification:
+  arxiv:
+  - math.CO
+  - math.AC
+  msc2020:
+  - 05C35
+  - 05C70
+  - 13D40
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/70ff9daba9339d32f1b828ba453acad1ed4defbb/FormalConjectures/Wikipedia/FrobergConjecture.lean
+  relationship: builds-on
+  note: Anick’s assertion holds for positive degrees over infinite fields in one to three variables.
+sources:
+- title: Seeking the dense half in K₄-free graphs
+  id: https://arxiv.org/abs/2611.07082
+  type: preprint
+  relationship: background
+  author_endorsement: not-contacted
+- title: Thin algebras of embedding dimension three
+  authors:
+  - David J. Anick
+  location: J. Algebra 100 (1986), 235–259
+  type: paper
+  relationship: background
+  author_endorsement: not-contacted
+- title: An inequality for Hilbert series of graded algebras
+  authors:
+  - Ralf Fröberg
+  location: Math. Scand. 56 (1985), 117–144
+  type: paper
+  relationship: background
+  author_endorsement: not-contacted
+  id: https://doi.org/10.7146/math.scand.a-12092
+status:
+  scope: Game 7 gives an unconditional asymptotic bound for balanced bipartitions of K₄-free graphs with
+    certificate constant strictly below 0.0671. For the weighted five-wheel blow-up family the exact normalized
+    bound is 425/6498, and any smaller universal asymptotic coefficient fails. Anick’s assertion holds for
+    positive degrees over infinite fields in one to three variables.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: Arxiv.«2611.07082».C_cert_lt_0671
+    file: Solution.lean
+    comparator_config: comparator.json
+  - declaration: Arxiv.«2611.07082».k4_free_balanced_bipartition_below_0671
+    file: Solution.lean
+    comparator_config: comparator.json
+  - declaration: Arxiv.«2611.07082».k4_free_balanced_bipartition_0671
+    file: Solution.lean
+    comparator_config: comparator.json
+  - declaration: Game7.Round3.w5_exact_upper
+    file: Solution.lean
+    comparator_config: comparator.json
+  - declaration: Game7.Round3.w5_exact_lower
+    file: Solution.lean
+    comparator_config: comparator.json
+  - declaration: Game7.Round3.w5_asymptotic_sharp
+    file: Solution.lean
+    comparator_config: comparator.json
+  - declaration: FrobergConjecture.anick_three_variables
+    file: Solution.lean
+    comparator_config: comparator.json
+acknowledgements: Statements and applicable definitions by the Formal Conjectures Authors under Apache-2.0.
+  Built with Lean and Mathlib.

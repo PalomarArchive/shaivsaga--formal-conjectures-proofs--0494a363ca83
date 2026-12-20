@@ -1,0 +1,58 @@
+{
+  "DenseHalfK4Free_Below0671.lean": {
+    "source": "runs/game7-megacook-20261220/final_closure/DenseHalfK4Free_Below0671.lean",
+    "sha256": "e399f9add0ceeb2cf174d12cf9fe40ccf5c0cc9b7239af62fb7e75059ac007f1"
+  },
+  "ForestVerifier.lean": {
+    "source": "runs/game7-megacook-20261220/final_closure/ForestVerifier.lean",
+    "sha256": "2041a9680c7583b63f2f4124e5130b1f1bd25a0ba7eb02ef8d0ac1a27795bef8"
+  },
+  "FractionalRounding.lean": {
+    "source": "runs/game7-megacook-20261220/staged_v050/lean/FractionalRounding.lean",
+    "sha256": "10f345909d319fe6563d1761ce99e2b26525c5e672d449ee1c9bd2df7d02a13c"
+  },
+  "FrobergConjecture_AnickThreeVars.lean": {
+    "source": "proofs/Wikipedia/FrobergConjecture_AnickThreeVars/Solution.lean",
+    "sha256": "c693c1f27c293acbb7b4928cbea01f3a845aa3ee19f7e77be63ae8fda7533593"
+  },
+  "GapB_FullCover.lean": {
+    "source": "runs/game7-megacook-20261220/staged_v050/lean/GapB_FullCover.lean",
+    "sha256": "73c23bf023ef90c2ddee5ead30cc9ddaeaf3de88873922e9ae502ed674acd3ea"
+  },
+  "GapB_GraphCover.lean": {
+    "source": "runs/game7-megacook-20261220/staged_v050/lean/GapB_GraphCover.lean",
+    "sha256": "11afedc2ba43f3aef4561fdd7561bcd5218a12aac352915aea131140a05ba819"
+  },
+  "GraphToScalar.lean": {
+    "source": "runs/game7-megacook-20261220/final_closure/GraphToScalar.lean",
+    "sha256": "ecb2550b910e0e6edc06d67495f43cca77f7fc1175c1e4bc37c5a4f35eb4ef8a"
+  },
+  "NeighborhoodBound.lean": {
+    "source": "runs/game7-megacook-20261220/staged_v050/lean/NeighborhoodBound.lean",
+    "sha256": "4f56bb0217b2d639e365cd42378874661be652f7fdaed460c12f6a570ce6c2a9"
+  },
+  "Poly4Sound.lean": {
+    "source": "runs/game7-megacook-20261220/final_closure/Poly4Sound.lean",
+    "sha256": "caf940ffc42351d1de628df6840483c4258b5257842d416451d1f96495c6c740"
+  },
+  "SharedScalarState.lean": {
+    "source": "runs/game7-megacook-20261220/final_closure/SharedScalarState.lean",
+    "sha256": "e939dc2867708c1e618a0fb626a93954a118e7ff4746ef0e59bd69be17a98280"
+  },
+  "W5Extremal.lean": {
+    "source": "runs/game7-megacook-20261220/staged_v040/lean/W5Extremal.lean",
+    "sha256": "3267e446feae122bd7796a21b7574dd3dc7e4ce5a0ac3848c611cda2394b51d5"
+  },
+  "r5_algebra.lean": {
+    "source": "runs/game7-megacook-20261220/staged_v050/lean/r5_algebra.lean",
+    "sha256": "1c6a724d803cd0dc6d55674165d65205f75f484290bc79a016b3581a8e1a7a02"
+  },
+  "r5_contact.lean": {
+    "source": "runs/game7-megacook-20261220/staged_v050/lean/r5_contact.lean",
+    "sha256": "658acd9128554d78aa20aba3648aac01dd72ff548b8a39c28152498fc8488b37"
+  },
+  "r5_lean_data.lean": {
+    "source": "runs/game7-megacook-20261220/staged_v050/lean/r5_lean_data.lean",
+    "sha256": "9c3b2028ff1d0ef776e0e8ad360d9e7eccf35ccf1b16c7da39674557dd97d2cf"
+  }
+}
