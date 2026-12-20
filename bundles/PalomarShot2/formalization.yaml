@@ -7,19 +7,49 @@ project:
   responsible_maintainers:
   - Markus Pattung
   license: Apache-2.0
-  description: Brauer–Feit gives |B| ≤ |D|²/4 + 1 for the specified block and defect group. Lovett’s deterministic
-    communication bound is O(√r log₂ r + 1) for real matrix rank r. The proof derives it from a stronger root-rank
-    estimate. The range of n ↦ n + φ(n) has positive lower density (Erdős 822). For Erdős 961, eventually f(k)
-    < 3k/log k. For Erdős 635 the upper density bound is 1/2 for each fixed t ≥ 1. At t = 2 admissible sets
-    attain at least N/2 + c log N for some c > 0 and all sufficiently large N. The monomial Cayley graph of
-    a unit complex generator has chromatic number at most four when its minimal polynomial over ℚ has natural
-    degree at most 17. Davidson’s Theorem 4.9 covers degrees through 8. The unrestricted and three-color conjectures
-    remain outside this claim. For strictly increasing positive exponents, log f*(n) = O(√(n log n)), removing
-    the log log n factor in the Bourgain–Chang comparison for Erdős 256. The repeated-exponent question is
-    outside this scope. For Written on the Wall II 327, IsLeast gives minimum counterexample order 12. Firsching
-    and Žužić already found an order-12 witness. The comparison concerns minimality. For Written on the Wall
-    II 181, a connected 12-vertex graph violates the inequality. The previously documented triangular graph
-    T(7) has 21 vertices. No minimality claim is made.
+  description: >-
+    For a finite group, a p-block B of ordinary irreducible characters with defect group D satisfies
+    the Brauer–Feit bound |B| ≤ |D|²/4 + 1. The block and defect-group criteria follow Isaacs,
+    Chapter 15.
+
+    For a Boolean function with real communication matrix rank r, the proof derives Lovett’s
+    deterministic communication bound O(√r log₂ r + 1) from a stronger root-rank estimate.
+
+    Erdős 822. The range of n ↦ n + φ(n) has positive lower density, where φ is Euler’s totient
+    function.
+
+    Erdős 961. For k ≥ 1, f(k) is the least length such that every run of that many consecutive
+    integers starting above k contains an integer with a prime factor greater than k. For all
+    sufficiently large k, f(k) < 3k/log k.
+
+    Erdős 635. A subset A of {1,…,N} is admissible for t ≥ 1 if, whenever a,b ∈ A and b − a ≥ t, the
+    difference b − a does not divide b. For each fixed t and every ε > 0, all such sets have size at
+    most (1/2 + ε)N for sufficiently large N. For t = 2 and some c > 0, sets of size at least N/2 +
+    c log N exist for every sufficiently large N.
+
+    The graph on ℤ[α] joining vertices whose difference is ±αⁿ for some integer n ≥ 0 admits four
+    colors for every transcendental α on the unit circle and every algebraic α there of degree at
+    most 17 over ℚ. For transcendental α, Mathlib’s minimal polynomial is zero and its natural
+    degree is zero. Davidson’s Theorem 4.9 covers degrees through 8. The unrestricted and
+    three-color conjectures remain outside this claim.
+
+    Erdős 256. For strictly increasing positive integers a₁,…,aₙ, take the maximum of |∏ᵢ(1 −
+    z^(aᵢ))| over complex z with |z| = 1. The infimum of these maxima over the exponent choices is
+    f*(n). The bound log f*(n) = O(√(n log n)) removes the log log n factor in the Bourgain–Chang
+    comparison. Repeated exponents are excluded.
+
+    Written on the Wall II 327. A dominating set contains or neighbors every vertex. The conjecture
+    says that if a connected graph’s smallest independent dominating set has three times the size of
+    its smallest dominating set, then all inclusion-minimal total dominating sets have equal size.
+    In total domination every vertex, even a member, needs a neighbor in the set. Firsching and
+    Žužić found a 12-vertex counterexample. The proof establishes that 12 is the minimum order.
+
+    Written on the Wall II 181. For connected graphs with at least two vertices, the proposed
+    inequality is Ls(G) + b(G) ≥ α(G) + P(G²). Here Ls is the maximum leaf count of a spanning tree,
+    b is the largest order of an induced bipartite subgraph and α is the independence number. G²
+    joins distinct vertices at distance at most two in G. P averages degrees in G² over vertices
+    whose eccentricity in G² equals its diameter. A connected 12-vertex graph violates the
+    inequality. The earlier example T(7) has 21 vertices. No minimality is claimed.
 repository:
   role: substantive-development
 automation:
@@ -52,7 +82,10 @@ classification:
 related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures/blob/70ff9daba9339d32f1b828ba453acad1ed4defbb/FormalConjectures/Wikipedia/BrauerKBConjecture.lean
   relationship: builds-on
-  note: Brauer–Feit gives |B| ≤ |D|²/4 + 1 for the specified block and defect group.
+  note: >-
+    For a finite group, a p-block B of ordinary irreducible characters with defect group D satisfies
+    the Brauer–Feit bound |B| ≤ |D|²/4 + 1. The block and defect-group criteria follow Isaacs,
+    Chapter 15.
 - id: https://github.com/google-deepmind/formal-conjectures/blob/70ff9daba9339d32f1b828ba453acad1ed4defbb/FormalConjectures/Wikipedia/LogRankConjecture.lean
   relationship: builds-on
   note: Lovett’s deterministic communication bound is O(√r log₂ r + 1) for real matrix rank r. The proof derives
@@ -62,30 +95,46 @@ related_formalizations:
   note: The range of n ↦ n + φ(n) has positive lower density (Erdős 822).
 - id: https://github.com/google-deepmind/formal-conjectures/blob/70ff9daba9339d32f1b828ba453acad1ed4defbb/FormalConjectures/ErdosProblems/961.lean
   relationship: builds-on
-  note: For Erdős 961, eventually f(k) < 3k/log k.
+  note: >-
+    Erdős 961. For k ≥ 1, f(k) is the least length such that every run of that many consecutive
+    integers starting above k contains an integer with a prime factor greater than k. For all
+    sufficiently large k, f(k) < 3k/log k.
 - id: https://github.com/google-deepmind/formal-conjectures/blob/70ff9daba9339d32f1b828ba453acad1ed4defbb/FormalConjectures/ErdosProblems/635.lean
   relationship: builds-on
-  note: For Erdős 635 the upper density bound is 1/2 for each fixed t ≥ 1. At t = 2 admissible sets attain
-    at least N/2 + c log N for some c > 0 and all sufficiently large N.
+  note: >-
+    Erdős 635. A subset A of {1,…,N} is admissible for t ≥ 1 if, whenever a,b ∈ A and b − a ≥ t, the
+    difference b − a does not divide b. For each fixed t and every ε > 0, all such sets have size at
+    most (1/2 + ε)N for sufficiently large N. For t = 2 and some c > 0, sets of size at least N/2 +
+    c log N exist for every sufficiently large N.
 - id: https://github.com/google-deepmind/formal-conjectures/blob/70ff9daba9339d32f1b828ba453acad1ed4defbb/FormalConjectures/Arxiv/2610.09474/MonomialCayleyGraphs.lean
   relationship: builds-on
-  note: The monomial Cayley graph of a unit complex generator has chromatic number at most four when its minimal
-    polynomial over ℚ has natural degree at most 17. Davidson’s Theorem 4.9 covers degrees through 8. The unrestricted
-    and three-color conjectures remain outside this claim.
+  note: >-
+    The graph on ℤ[α] joining vertices whose difference is ±αⁿ for some integer n ≥ 0 admits four
+    colors for every transcendental α on the unit circle and every algebraic α there of degree at
+    most 17 over ℚ. For transcendental α, Mathlib’s minimal polynomial is zero and its natural
+    degree is zero. Davidson’s Theorem 4.9 covers degrees through 8. The unrestricted and
+    three-color conjectures remain outside this claim.
 - id: https://github.com/shaivsaga/formal-math-shelf/blob/60781f43a1a3cee016196e27d14b126774cb976d/results/monomial-cayley-graphs/Solution.lean
   relationship: builds-on
   note: Original Lean proof from Formal Math Shelf, concept DOI 10.5281/zenodo.25416057.
 - id: https://github.com/google-deepmind/formal-conjectures/blob/70ff9daba9339d32f1b828ba453acad1ed4defbb/FormalConjectures/ErdosProblems/256.lean
   relationship: builds-on
-  note: For strictly increasing positive exponents, log f*(n) = O(√(n log n)), removing the log log n factor
-    in the Bourgain–Chang comparison for Erdős 256. The repeated-exponent question is outside this scope.
+  note: >-
+    Erdős 256. For strictly increasing positive integers a₁,…,aₙ, take the maximum of |∏ᵢ(1 −
+    z^(aᵢ))| over complex z with |z| = 1. The infimum of these maxima over the exponent choices is
+    f*(n). The bound log f*(n) = O(√(n log n)) removes the log log n factor in the Bourgain–Chang
+    comparison. Repeated exponents are excluded.
 - id: https://github.com/shaivsaga/formal-math-shelf/blob/60781f43a1a3cee016196e27d14b126774cb976d/results/erdos-256/Solution.lean
   relationship: builds-on
   note: Original Lean proof from Formal Math Shelf, concept DOI 10.5281/zenodo.25416057.
 - id: https://github.com/google-deepmind/formal-conjectures/blob/70ff9daba9339d32f1b828ba453acad1ed4defbb/FormalConjectures/WrittenOnTheWallII/GraphConjecture327.lean
   relationship: builds-on
-  note: For Written on the Wall II 327, IsLeast gives minimum counterexample order 12. Firsching and Žužić
-    already found an order-12 witness. The comparison concerns minimality.
+  note: >-
+    Written on the Wall II 327. A dominating set contains or neighbors every vertex. The conjecture
+    says that if a connected graph’s smallest independent dominating set has three times the size of
+    its smallest dominating set, then all inclusion-minimal total dominating sets have equal size.
+    In total domination every vertex, even a member, needs a neighbor in the set. Firsching and
+    Žužić found a 12-vertex counterexample. The proof establishes that 12 is the minimum order.
 - id: https://github.com/shaivsaga/formal-math-shelf/blob/60781f43a1a3cee016196e27d14b126774cb976d/results/wowii-327/Solution.lean
   relationship: builds-on
   note: Original Lean proof from Formal Math Shelf, concept DOI 10.5281/zenodo.25416057.
@@ -94,8 +143,13 @@ related_formalizations:
   note: Prior formal counterexample cited upstream.
 - id: https://github.com/google-deepmind/formal-conjectures/blob/70ff9daba9339d32f1b828ba453acad1ed4defbb/FormalConjectures/WrittenOnTheWallII/GraphConjecture181.lean
   relationship: builds-on
-  note: For Written on the Wall II 181, a connected 12-vertex graph violates the inequality. The previously
-    documented triangular graph T(7) has 21 vertices. No minimality claim is made.
+  note: >-
+    Written on the Wall II 181. For connected graphs with at least two vertices, the proposed
+    inequality is Ls(G) + b(G) ≥ α(G) + P(G²). Here Ls is the maximum leaf count of a spanning tree,
+    b is the largest order of an induced bipartite subgraph and α is the independence number. G²
+    joins distinct vertices at distance at most two in G. P averages degrees in G² over vertices
+    whose eccentricity in G² equals its diameter. A connected 12-vertex graph violates the
+    inequality. The earlier example T(7) has 21 vertices. No minimality is claimed.
 - id: https://github.com/shaivsaga/formal-math-shelf/blob/60781f43a1a3cee016196e27d14b126774cb976d/results/wowii-181/Solution.lean
   relationship: builds-on
   note: Original Lean proof from Formal Math Shelf, concept DOI 10.5281/zenodo.25416057.
@@ -136,9 +190,23 @@ sources:
   - Walter Feit
   location: Proc. Natl. Acad. Sci. USA 45 (1959), 361–365
   type: paper
-  relationship: background
+  relationship: formalizes
+  note: >-
+    The formalized result is the quadratic bound on the number of ordinary irreducible characters
+    in a block. The Lean proof bounds |B| − 1 by |D|²(q − q²) for a rational projection coefficient
+    q and uses q − q² ≤ 1/4. This describes the Lean argument without claiming a line-by-line
+    reconstruction of the paper.
   author_endorsement: not-contacted
   id: https://doi.org/10.1073/pnas.45.3.361
+- title: Character Theory of Finite Groups
+  authors:
+  - I. M. Isaacs
+  location: Academic Press, 1976, Chapter 15, Theorem 15.27 and Definition 15.35
+  type: book
+  relationship: background
+  note: >-
+    IsPBlock uses Osima’s characterization (Theorem 15.27). IsDefectGroup uses Brauer’s
+    defect-class characterization (Definition 15.35).
 - title: Matrix discrepancy and the log-rank conjecture
   authors:
   - Benny Sudakov
@@ -226,19 +294,49 @@ sources:
   relationship: adapts
   id: https://doi.org/10.5281/zenodo.25416057
 status:
-  scope: Brauer–Feit gives |B| ≤ |D|²/4 + 1 for the specified block and defect group. Lovett’s deterministic
-    communication bound is O(√r log₂ r + 1) for real matrix rank r. The proof derives it from a stronger root-rank
-    estimate. The range of n ↦ n + φ(n) has positive lower density (Erdős 822). For Erdős 961, eventually f(k)
-    < 3k/log k. For Erdős 635 the upper density bound is 1/2 for each fixed t ≥ 1. At t = 2 admissible sets
-    attain at least N/2 + c log N for some c > 0 and all sufficiently large N. The monomial Cayley graph of
-    a unit complex generator has chromatic number at most four when its minimal polynomial over ℚ has natural
-    degree at most 17. Davidson’s Theorem 4.9 covers degrees through 8. The unrestricted and three-color conjectures
-    remain outside this claim. For strictly increasing positive exponents, log f*(n) = O(√(n log n)), removing
-    the log log n factor in the Bourgain–Chang comparison for Erdős 256. The repeated-exponent question is
-    outside this scope. For Written on the Wall II 327, IsLeast gives minimum counterexample order 12. Firsching
-    and Žužić already found an order-12 witness. The comparison concerns minimality. For Written on the Wall
-    II 181, a connected 12-vertex graph violates the inequality. The previously documented triangular graph
-    T(7) has 21 vertices. No minimality claim is made.
+  scope: >-
+    For a finite group, a p-block B of ordinary irreducible characters with defect group D satisfies
+    the Brauer–Feit bound |B| ≤ |D|²/4 + 1. The block and defect-group criteria follow Isaacs,
+    Chapter 15.
+
+    For a Boolean function with real communication matrix rank r, the proof derives Lovett’s
+    deterministic communication bound O(√r log₂ r + 1) from a stronger root-rank estimate.
+
+    Erdős 822. The range of n ↦ n + φ(n) has positive lower density, where φ is Euler’s totient
+    function.
+
+    Erdős 961. For k ≥ 1, f(k) is the least length such that every run of that many consecutive
+    integers starting above k contains an integer with a prime factor greater than k. For all
+    sufficiently large k, f(k) < 3k/log k.
+
+    Erdős 635. A subset A of {1,…,N} is admissible for t ≥ 1 if, whenever a,b ∈ A and b − a ≥ t, the
+    difference b − a does not divide b. For each fixed t and every ε > 0, all such sets have size at
+    most (1/2 + ε)N for sufficiently large N. For t = 2 and some c > 0, sets of size at least N/2 +
+    c log N exist for every sufficiently large N.
+
+    The graph on ℤ[α] joining vertices whose difference is ±αⁿ for some integer n ≥ 0 admits four
+    colors for every transcendental α on the unit circle and every algebraic α there of degree at
+    most 17 over ℚ. For transcendental α, Mathlib’s minimal polynomial is zero and its natural
+    degree is zero. Davidson’s Theorem 4.9 covers degrees through 8. The unrestricted and
+    three-color conjectures remain outside this claim.
+
+    Erdős 256. For strictly increasing positive integers a₁,…,aₙ, take the maximum of |∏ᵢ(1 −
+    z^(aᵢ))| over complex z with |z| = 1. The infimum of these maxima over the exponent choices is
+    f*(n). The bound log f*(n) = O(√(n log n)) removes the log log n factor in the Bourgain–Chang
+    comparison. Repeated exponents are excluded.
+
+    Written on the Wall II 327. A dominating set contains or neighbors every vertex. The conjecture
+    says that if a connected graph’s smallest independent dominating set has three times the size of
+    its smallest dominating set, then all inclusion-minimal total dominating sets have equal size.
+    In total domination every vertex, even a member, needs a neighbor in the set. Firsching and
+    Žužić found a 12-vertex counterexample. The proof establishes that 12 is the minimum order.
+
+    Written on the Wall II 181. For connected graphs with at least two vertices, the proposed
+    inequality is Ls(G) + b(G) ≥ α(G) + P(G²). Here Ls is the maximum leaf count of a spanning tree,
+    b is the largest order of an induced bipartite subgraph and α is the independence number. G²
+    joins distinct vertices at distance at most two in G. P averages degrees in G² over vertices
+    whose eccentricity in G² equals its diameter. A connected 12-vertex graph violates the
+    inequality. The earlier example T(7) has 21 vertices. No minimality is claimed.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
